@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-25",
+  "updated": "2026-11-28",
   "concepts": [
     {
       "id": "bell-labs",
@@ -385,6 +385,10 @@
         {
           "gen": 172,
           "why": "Graffiti / Post-Graffiti (1984) — collectors (the Neumanns) making graffiti 'a legitimate art form'; NB cites the movement, not an artist, and pairs it with digital art 'coming back around' — legitimation of an outsider form, the room's exact argument extended from tech-art to the outsider→canon story it mirrors."
+        },
+        {
+          "gen": 174,
+          "why": "Furlong, 1985: 'is it really art?' — mechanized production rejected until a market is found; the legitimation argument, pairing with 'A Legitimate Art Form' (gen 172)"
         }
       ]
     },
@@ -1041,6 +1045,10 @@
         {
           "gen": 171,
           "why": "The horizontal TEAR is a curatorial override of the engine's own 'fix': Claude's default rounded the seam away as a bug; the artist kept it as the work. The piece IS the decision, not the default — the criteria-partnership made visible."
+        },
+        {
+          "gen": 174,
+          "why": "Tom Leeser, 1985: 'programming is the aesthetic object' — The Program's exact thesis spoken forty years early; the render makes the electronic palette itself the object"
         }
       ]
     },

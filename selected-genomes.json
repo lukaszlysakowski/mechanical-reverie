@@ -12920,5 +12920,117 @@
       "renderSeed": 1771514205,
       "noiseSeed": 5513
     }
+  },
+  {
+    "day": 167,
+    "date": "2026-11-28",
+    "title": "The Aesthetic Object",
+    "filename": "mechanical-reverie-day-167-the-aesthetic-object-2026-11-28.png",
+    "fitness": 6.625,
+    "genome": {
+      "gridCols": 9,
+      "gridRows": 8,
+      "cellPadding": 0.19318130960444738,
+      "rotation": 0,
+      "globalRotation": 0,
+      "paletteIndex": 5,
+      "bgDarkness": 0.5,
+      "gearDensity": 0.7806530036839799,
+      "gearComplexity": 20,
+      "chainFrequency": 0.9420270720699109,
+      "pixelDensity": 0.5645743152799318,
+      "pixelSize": 3,
+      "flowScale": 0.012664861768151302,
+      "flowStrength": 2.224317993727614,
+      "particleCount": 283,
+      "clockSpeed": 0.017826378221997445,
+      "oscillation": 1.324614204935397,
+      "wMechanical": 0.05,
+      "wPixel": 0.9,
+      "wFlow": 0.05,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 1.6282241910207471,
+      "hatchSpacing": 7.8781676411277335,
+      "pixelCharacter": "colorcycle",
+      "flowCharacter": "mathematical",
+      "mechanicalCharacter": "gear",
+      "symmetry": 0,
+      "layerCount": 6,
+      "noiseOctaves": 3,
+      "noiseSeed": 4254.556498877051,
+      "renderSeed": 278084018,
+      "disorder": 0.15,
+      "disorderMode": "uniform",
+      "disorderAngle": 4.272183697295704,
+      "vignetteStrength": 0,
+      "cycleScanColor": "#070310",
+      "cycleRamp": [
+        "#04141a",
+        "#063a44",
+        "#0a6a7a",
+        "#0da0b2",
+        "#30d0e8",
+        "#7fe8f0",
+        "#a8e020",
+        "#f0c838",
+        "#f070b0",
+        "#e22a8c",
+        "#5a2a9c",
+        "#241a78"
+      ],
+      "cyclePhase": 0,
+      "cycleRadial": 0.9,
+      "cycleBands": 10,
+      "cycleScale": 0.7,
+      "cycleContrast": 1.35,
+      "cycleScan": 0.35,
+      "cycleOrbR": 1.05
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "34102f3d3642d79e6688157377c12c92812875fb2f228d3345bca11123eabe88",
+      "engineVersion": "v3.37.0",
+      "renderSeed": 278084018,
+      "noiseSeed": 4254.556498877051,
+      "checksumStability": "dominant 7/7 — opaque colorcycle fills, hard-canonical; score deterministic by genome+seeds"
+    },
+    "curatorial": {
+      "score": "A",
+      "notes": "Restraint render (no new character). colorcycle recoloured to the mid-80s saturated monitor/phosphor video register, drawn from Leeser's 'Venus Talking'. Takes Leeser's 'programming is the aesthetic object' literally: the electronic palette IS the subject — ten contour bands of a cyclic phosphor ramp, a single surfaced orb, period scanline raster. Day 166 was a new-character day (fingerprint); this holds the self-regulating cadence with a faithful recolour of a char we own (colorcycle, debuted Day 154). User picked tile #3 of a 6-tile phosphor-register sweep (teal glow, orb forward). 7/7 hard-canonical.",
+      "condensedReason": "In August 1985, Computer Entertainment ran Ben Templin's \"Museum of Monitor Art,\" asking under a spread of pixel-quantised paintings whether the fine arts linking up with computers had made a new aesthetic — \"but is it really art?\" Lucinda Furlong named the pattern: mechanized production was rejected in photography too, \"but all talk of this ceased as soon as they figured out a way to market the new art form.\" Tom Leeser went further — \"It's programming as art. Programming is the aesthetic object... people will be exchanging floppies. It will be like mail art.\" NB threads the two quotes beside Steve Miller's \"Average Landscape #2\" (1984) and Leeser's own \"Venus Talking\" (1983). Leeser's line is this project's own doctrine spoken forty years early, so the render takes him literally and makes the electronic palette itself the aesthetic object. colorcycle (wPixel 0.90) quantises a tone field into ten discrete contour bands of a cyclic phosphor ramp — the saturated video register of \"Venus Talking\" (electric teal, cyan, lime, warm yellow, phosphor magenta, indigo) — with cycleRadial 0.90 surfacing one glowing orb (Leeser's digitized planet) over a 0.35 scanline raster for the period monitor. No image is traced; the palette is the picture."
+    },
+    "tweetSummary": "Two-tweet thread on Ben Templin's 'Museum of Monitor Art' (Computer Entertainment, Aug 1985): Furlong on legitimation ('is it really art?' / mechanized production accepted once marketed) and Leeser on 'programming as art — programming is the aesthetic object... exchanging floppies... like mail art.'",
+    "keyArtists": [
+      {
+        "name": "Tom Leeser",
+        "role": "artist/theorist, 'Venus Talking' 1983",
+        "relevance": "'programming is the aesthetic object' = The Program doctrine, 1985"
+      },
+      {
+        "name": "Steve Miller",
+        "role": "artist, 'Average Landscape #2' 1984",
+        "relevance": "painterly image dissolved into the monitor's coarse colour blocks"
+      },
+      {
+        "name": "Lucinda Furlong",
+        "role": "critic, 1985",
+        "relevance": "the legitimation argument — mechanized art rejected until marketed"
+      },
+      {
+        "name": "Ben Templin",
+        "role": "author, 'Museum of Monitor Art' (Computer Entertainment, Aug 1985)",
+        "relevance": "the source essay"
+      }
+    ],
+    "themes": [
+      "legitimation",
+      "programming-as-aesthetic-object",
+      "the-electronic-palette"
+    ],
+    "keyDetails": "Ben Templin, \"Museum of Monitor Art\" (Computer Entertainment, Aug 1985) — Tom Leeser & Lucinda Furlong on computer art; Steve Miller & Leeser images. NB original thread, 11+5 likes.",
+    "description": "In August 1985, Computer Entertainment ran Ben Templin's \"Museum of Monitor Art,\" asking under a spread of pixel-quantised paintings whether the fine arts linking up with computers had made a new aesthetic — \"but is it really art?\" Lucinda Furlong named the pattern: mechanized production was rejected in photography too, \"but all talk of this ceased as soon as they figured out a way to market the new art form.\" Tom Leeser went further — \"It's programming as art. Programming is the aesthetic object... people will be exchanging floppies. It will be like mail art.\" NB threads the two quotes beside Steve Miller's \"Average Landscape #2\" (1984) and Leeser's own \"Venus Talking\" (1983). Leeser's line is this project's own doctrine spoken forty years early, so the render takes him literally and makes the electronic palette itself the aesthetic object. colorcycle (wPixel 0.90) quantises a tone field into ten discrete contour bands of a cyclic phosphor ramp — the saturated video register of \"Venus Talking\" (electric teal, cyan, lime, warm yellow, phosphor magenta, indigo) — with cycleRadial 0.90 surfacing one glowing orb (Leeser's digitized planet) over a 0.35 scanline raster for the period monitor. No image is traced; the palette is the picture.",
+    "condensedReason": "In August 1985, Computer Entertainment ran Ben Templin's \"Museum of Monitor Art,\" asking under a spread of pixel-quantised paintings whether the fine arts linking up with computers had made a new aesthetic — \"but is it really art?\" Lucinda Furlong named the pattern: mechanized production was rejected in photography too, \"but all talk of this ceased as soon as they figured out a way to market the new art form.\" Tom Leeser went further — \"It's programming as art. Programming is the aesthetic object... people will be exchanging floppies. It will be like mail art.\" NB threads the two quotes beside Steve Miller's \"Average Landscape #2\" (1984) and Leeser's own \"Venus Talking\" (1983). Leeser's line is this project's own doctrine spoken forty years early, so the render takes him literally and makes the electronic palette itself the aesthetic object. colorcycle (wPixel 0.90) quantises a tone field into ten discrete contour bands of a cyclic phosphor ramp — the saturated video register of \"Venus Talking\" (electric teal, cyan, lime, warm yellow, phosphor magenta, indigo) — with cycleRadial 0.90 surfacing one glowing orb (Leeser's digitized planet) over a 0.35 scanline raster for the period monitor. No image is traced; the palette is the picture."
   }
 ]
