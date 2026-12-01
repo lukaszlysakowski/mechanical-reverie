@@ -21,7 +21,7 @@
     ]
   },
   "challengeMargin": 0.05,
-  "updated": "2026-11-29T01:08:34Z",
+  "updated": "2026-12-01T05:21:56Z",
   "cells": {
     "mathematical|gear|light": {
       "fitness": 6.775,
@@ -3557,185 +3557,135 @@
         "filename": "mechanical-reverie-day-166-like-a-labyrinth-like-a-garden-2026-11-25.png"
       },
       "since": "2026-11-26T17:15:56Z"
+    },
+    "transit|radiance|light": {
+      "fitness": 6.625,
+      "genome": {
+        "gridCols": 16,
+        "gridRows": 9,
+        "cellPadding": 0.17588464755618252,
+        "rotation": 4.735295461469584,
+        "globalRotation": 0,
+        "paletteIndex": 9,
+        "bgDarkness": 0.08,
+        "gearDensity": 0.5675404381828008,
+        "gearComplexity": 11,
+        "chainFrequency": 0.8761313542582353,
+        "pixelDensity": 0.6907226745390266,
+        "pixelSize": 4,
+        "flowScale": 0.009010178721084922,
+        "flowStrength": 0.6281198941664388,
+        "particleCount": 1051,
+        "clockSpeed": 0.014850299552330411,
+        "oscillation": 2.7204943465911913,
+        "wMechanical": 0.9,
+        "wPixel": 0.05,
+        "wFlow": 0.05,
+        "wGeometric": 0.05,
+        "wOrganic": 0.05,
+        "wHatch": 0.05,
+        "hatchAngle": 2.6101024268362307,
+        "hatchSpacing": 16.116664785545126,
+        "pixelCharacter": "nested",
+        "flowCharacter": "transit",
+        "mechanicalCharacter": "radiance",
+        "symmetry": 0,
+        "layerCount": 6,
+        "noiseOctaves": 5,
+        "noiseSeed": 170,
+        "renderSeed": 170,
+        "disorder": 0.1,
+        "disorderMode": "uniform",
+        "disorderAngle": 5.13630752189638,
+        "paletteColors": [
+          "#19b3c6",
+          "#f2c014",
+          "#2c6fe0",
+          "#12a150",
+          "#ef7d1a",
+          "#e5322d",
+          "#d13fb2",
+          "#f4f0e6"
+        ],
+        "vignetteStrength": 0,
+        "radCount": 115,
+        "radRays": 6,
+        "radLen": 0.072,
+        "radWeight": 7,
+        "radJitter": 0.6,
+        "radScaleVar": 0.88,
+        "radDot": true,
+        "radBlackChance": 0.32,
+        "radBlack": "#0a0a0f",
+        "radRamp": [
+          "#19b3c6",
+          "#f2c014",
+          "#2c6fe0",
+          "#12a150",
+          "#ef7d1a",
+          "#d13fb2"
+        ]
+      },
+      "provenance": {
+        "type": "archive-winner",
+        "gen": 175,
+        "day": 168,
+        "date": "2026-11-30",
+        "title": "Perfect for a Computer",
+        "filename": "mechanical-reverie-day-168-perfect-for-a-computer-2026-11-30.png"
+      },
+      "since": "2026-12-01T05:21:24Z"
+    },
+    "dispersal|radiance|light": {
+      "fitness": 4.0353777500374015,
+      "genome": {
+        "gridCols": 20,
+        "gridRows": 3,
+        "cellPadding": 0.1680377722158015,
+        "rotation": 0.7592868545815559,
+        "globalRotation": 0.024829161467778305,
+        "paletteIndex": 7,
+        "bgDarkness": 0.14816367138794592,
+        "gearDensity": 0.9790407191835717,
+        "gearComplexity": 20,
+        "chainFrequency": 0.8556420219483823,
+        "pixelDensity": 0.8520856158770794,
+        "pixelSize": 5,
+        "flowScale": 0.00954275843153848,
+        "flowStrength": 3.0835619307917708,
+        "particleCount": 1219,
+        "clockSpeed": 0.0030790494597464487,
+        "oscillation": 2.693472356404894,
+        "wMechanical": 0.4698275159598767,
+        "wPixel": 0.13092175382279234,
+        "wFlow": 0.061616604983645726,
+        "wGeometric": 0.11995659540817324,
+        "wOrganic": 0.42477452324223997,
+        "wHatch": 0.3761838536111666,
+        "hatchAngle": 0.4583495439908458,
+        "hatchSpacing": 15.316406704272126,
+        "pixelCharacter": "shard",
+        "flowCharacter": "dispersal",
+        "mechanicalCharacter": "radiance",
+        "symmetry": 1.1400000000000001,
+        "layerCount": 7,
+        "noiseOctaves": 1,
+        "noiseSeed": 9340.286199126442,
+        "renderSeed": 62887180,
+        "disorder": 0.11466698490346659,
+        "disorderMode": "linear",
+        "disorderAngle": 1.635826882159839
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 168 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-01T05:21:56Z"
     }
   },
   "challengeLog": [
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 5.8355,
-      "incumbentFitness": 6.0757,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|gear|dark",
-      "challengerFitness": 5.4831,
-      "incumbentFitness": 6.053,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|gear|dark",
-      "challengerFitness": 5.4831,
-      "incumbentFitness": 6.053,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|gear|dark",
-      "challengerFitness": 5.4831,
-      "incumbentFitness": 6.053,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|gear|dark",
-      "challengerFitness": 5.4733,
-      "incumbentFitness": 6.053,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 5.3355,
-      "incumbentFitness": 6.0757,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 5.2752,
-      "incumbentFitness": 6.0757,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|gear|dark",
-      "challengerFitness": 5.0601,
-      "incumbentFitness": 6.053,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 5.0016,
-      "incumbentFitness": 6.0757,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "oscilloscope|led|dark",
-      "challengerFitness": 4.7284,
-      "incumbentFitness": 5.2156,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 4.7274,
-      "incumbentFitness": 6.0757,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 4.5554,
-      "incumbentFitness": 6.0757,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|plotter|dark",
-      "challengerFitness": 4.5443,
-      "incumbentFitness": 6.614,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "biological|led|dark",
-      "challengerFitness": 4.4822,
-      "incumbentFitness": 6.76,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T15:59:53Z",
-      "cell": "transit|plotter|dark",
-      "challengerFitness": 3.9722,
-      "incumbentFitness": 6.614,
-      "result": "held",
-      "source": "Day 108 candidates"
-    },
-    {
-      "ts": "2026-08-22T16:01:03Z",
-      "cell": "transit|led|dark",
-      "challengerFitness": 6.52,
-      "incumbentFitness": 6.0757,
-      "result": "dethroned",
-      "source": "seed gen 113"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "mathematical|circuit|dark",
-      "challengerFitness": 6.4078,
-      "incumbentFitness": 4.6686,
-      "result": "dethroned",
-      "source": "Day 109 candidates"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "mathematical|circuit|dark",
-      "challengerFitness": 6.3691,
-      "incumbentFitness": 6.4078,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "mathematical|circuit|dark",
-      "challengerFitness": 6.3678,
-      "incumbentFitness": 6.4078,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "mathematical|circuit|dark",
-      "challengerFitness": 6.272,
-      "incumbentFitness": 6.4078,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "biological|led|dark",
-      "challengerFitness": 5.9366,
-      "incumbentFitness": 6.76,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "biological|led|dark",
-      "challengerFitness": 5.9132,
-      "incumbentFitness": 6.76,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
     {
       "ts": "2026-09-09T19:02:53Z",
       "cell": "biological|led|dark",
@@ -5959,6 +5909,182 @@
       "incumbentFitness": null,
       "result": "placed-empty",
       "source": "seed gen 173"
+    },
+    {
+      "ts": "2026-12-01T05:21:24Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 6.625,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "seed gen 175"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.6662,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.6662,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.6662,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.6634,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.4523,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.4245,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.4245,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "biological|circuit|light",
+      "challengerFitness": 5.4171,
+      "incumbentFitness": 6.3059,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "biological|circuit|light",
+      "challengerFitness": 5.4171,
+      "incumbentFitness": 6.3059,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "biological|circuit|light",
+      "challengerFitness": 5.4171,
+      "incumbentFitness": 6.3059,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "biological|circuit|light",
+      "challengerFitness": 5.4171,
+      "incumbentFitness": 6.3059,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.3991,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 5.2418,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|plotter|light",
+      "challengerFitness": 5.1102,
+      "incumbentFitness": 6.505,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|gear|light",
+      "challengerFitness": 4.7182,
+      "incumbentFitness": 6.6885,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|circuit|light",
+      "challengerFitness": 4.653,
+      "incumbentFitness": 6.7425,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|radiance|light",
+      "challengerFitness": 4.46,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "vortex|radiance|light",
+      "challengerFitness": 4.2515,
+      "incumbentFitness": 6.625,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|led|light",
+      "challengerFitness": 4.1497,
+      "incumbentFitness": 6.574,
+      "result": "held",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "dispersal|radiance|light",
+      "challengerFitness": 4.0354,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-01T05:21:56Z",
+      "cell": "transit|led|light",
+      "challengerFitness": 3.9281,
+      "incumbentFitness": 6.574,
+      "result": "held",
+      "source": "Day 168 candidates"
     }
   ],
   "frontierState": {

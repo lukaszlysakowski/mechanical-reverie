@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "concepts": [
     {
       "id": "bell-labs",
@@ -579,6 +579,10 @@
         {
           "gen": 159,
           "why": "Fifteen Minutes — the other artist at the same screen: Warhol's live-captured Amiga portrait rendered in its own ordered dither (Deluxe Paint). Pairs with 'Whose Hand'."
+        },
+        {
+          "gen": 175,
+          "why": "Perfect for a Computer — Haring's Untitled (1987) video game; the 'radiance' mark (gen 160) recoloured to the video-game computer-paint register on Haring's RED ground. His bold line built FOR the computer screen = the room's thesis made literal."
         }
       ]
     },

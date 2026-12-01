@@ -4925,6 +4925,135 @@ async function renderGrid(base, opts = {}) {
 }
 renderGrid._sheet = buildContactSheet;   // indirection keeps it a thin, testable wrapper
 
+// ── verifyArchive — the C2-GREEN regression gate, EXTENDED to old gens (process fix, 2026-11-29 drift audit) ──
+// A TOOL: it only CALLS certifyRender()/render(), never changes the render path, so ENGINE_VERSION and every
+// archived checksum are untouched. It re-performs each certified score with certifyRender(entry.genome) — the
+// exact method the 2026-11-29 audit used, verified to equal the faithful ?gen=N loadArchiveDay reproduction —
+// and compares the fresh checksum to the stored certificate.checksum. A MISMATCH is real cross-version drift,
+// not a method artefact.
+//
+// WHY THIS EXISTS: the old C2-GREEN habit only re-checked the ~6 MOST RECENT gens after an engine edit, so
+// drift in OLDER gens accumulated unseen — the 2026-11-29 audit found 39/89 certified scores had silently
+// drifted, every one at <= v3.29.0 (clean boundary: everything >= v3.30.0 reproduced). This gate ALWAYS samples
+// across the WHOLE archive (recent tail + spread-out old sentinels) and classifies each result against that
+// audit baseline:
+//   OK          — reproduces its stored checksum (as it should).
+//   KNOWN-DRIFT — does not reproduce, but matches the drift value the 2026-11-29 audit already recorded (expected).
+//   DRIFT-MOVED — a known-drift gen whose CURRENT value differs even from the audit's recorded drift value
+//                 (= the engine moved it AGAIN since the audit — treat as an alarm).
+//   NEW-DRIFT   — does not reproduce AND is not in the known-drift baseline = THE ALARM: either this edit just
+//                 broke a score that used to reproduce, or a pre-existing drift the audit missed.
+// GATE: pass === (newDrift === 0 && driftMoved === 0). Run verifyArchive() after EVERY engine edit, before committing.
+//
+// opts: { recent (tail count, default 8), sentinels (old-gen sample count, default 12),
+//         days ([explicit day numbers] — overrides sampling), all (true = every certified entry),
+//         verbose (default true — console.table the rows) }
+// Returns { engineVersion, checked, ok, knownDrift, driftMoved, newDrift, pass, rows, alarms }.
+// Known-drift baseline from docs/drift-audit-2026-11-29.{md,json} (id -> drifted checksum, first 12 hex).
+const KNOWN_DRIFT_2026_11_29 = {
+    'd82': '52286e6da327', 'd83': 'f5cbe2ceecf7', 'd84': 'b888a14b33c5', 'd85': 'ea1157ee2088',
+    'd86': 'c02b789378e7', 'd89': '25b12017f3c8', 'd90': '64697eee29fc', 'd91': '632d42b982ff',
+    'd94': '1c7ee4622ee2', 'd95': 'ead723e40279', 'd98': 'd0f1e07b33f9', 't:The Mill': '654de45628f4',
+    't:The Harmonic Analyzer': 'cce35bd9795f', 'd96': 'c815713fdb35', 'd100': 'ec988b3b4fe5',
+    't:The Drawing Machine': '522797d9fe02', 't:Entropy Gradient': '17c5ea13216a', 'd106': '3cff3d9975f8',
+    't:Clockwork Garden': '163689898db8', 'd109': '10f372147d6a', 'd114': 'cea4ab1f6b93', 'd116': 'a09ada6c82f1',
+    'd118': '1fb3eea9f7f0', 'd120': 'e5a01b50cf61', 'd122': '351985179d27', 'd124': '6f9cd14e7dd8',
+    'd126': 'cc247adc974f', 'd128': '2e3e0ca33abc', 'd129': 'd1bb44db1174', 'd130': '689a08336fb0',
+    'd133': '473066275ab3', 'd134': '0203f2ba1b1d', 'd136': '194d5d831a84', 't:Out of Register': '4bd71cbd31f3',
+    'd141': '525335b532b4', 'd142': '966c80221393', 't:Departure Board': '9af0718d3df2', 'd156': '9424b905344c',
+    'd157': '4fd0d1d2d241'
+};
+function _archiveId(entry) {
+  return (entry.day != null) ? ('d' + entry.day) : ('t:' + entry.title);
+}
+// Dominant checksum over n performances — honours the soft-canonical doctrine (certify by STABILITY, not one
+// pair): dense multi-layer scores show sub-perceptual GPU-LSB noise, so a single pass can land on a neighbour.
+// Only called to ESCALATE a mismatch before it is allowed to raise an alarm, so the common OK path stays 1-pass.
+async function _dominantChecksum(g, n = 7) {
+  const counts = new Map();
+  for (let i = 0; i < n; i++) { const c = (await certifyRender(g)).checksum; counts.set(c, (counts.get(c) || 0) + 1); }
+  let best = null, bestN = 0;
+  for (const [c, k] of counts) if (k > bestN) { best = c; bestN = k; }
+  return { checksum: best, dominance: bestN + '/' + n, spread: counts.size };
+}
+async function verifyArchive(opts = {}) {
+  const verbose = opts.verbose !== false;
+  if (!ancestryEntries.length) await loadSelectedGenomes();
+  // certified gens (1-indexed position in ancestryEntries), with their stored checksum
+  const cert = [];
+  ancestryEntries.forEach((e, i) => {
+    if (e && e.genome && e.certificate && e.certificate.checksum) cert.push({ genNum: i + 1, entry: e });
+  });
+  if (!cert.length) { console.warn('verifyArchive: no certified entries found'); return null; }
+
+  // Choose the sample of gen numbers to check.
+  let sample;
+  if (opts.all) {
+    sample = cert.slice();
+  } else if (Array.isArray(opts.days)) {
+    const want = new Set(opts.days);
+    sample = cert.filter(c => want.has(c.entry.day));
+  } else {
+    const recentN   = opts.recent   ?? 8;
+    const sentinelN = opts.sentinels ?? 12;
+    const recent = cert.slice(Math.max(0, cert.length - recentN));          // recent tail (what C2-GREEN used to cover)
+    const oldPool = cert.slice(0, Math.max(0, cert.length - recentN));      // everything before the tail
+    const sentinels = [];
+    if (oldPool.length) {
+      const step = Math.max(1, (oldPool.length - 1) / Math.max(1, sentinelN - 1));
+      const seen = new Set();
+      for (let k = 0; k < sentinelN; k++) {
+        const idx = Math.min(oldPool.length - 1, Math.round(k * step));
+        if (!seen.has(idx)) { seen.add(idx); sentinels.push(oldPool[idx]); }
+      }
+    }
+    const byGen = new Map();
+    [...sentinels, ...recent].forEach(c => byGen.set(c.genNum, c));
+    sample = [...byGen.values()].sort((a, b) => a.genNum - b.genNum);
+  }
+
+  const rows = [];
+  let ok = 0, knownDrift = 0, driftMoved = 0, newDrift = 0;
+  const alarms = [];
+  for (const { genNum, entry } of sample) {
+    const stored = entry.certificate.checksum;
+    const baseline = KNOWN_DRIFT_2026_11_29[_archiveId(entry)] || null;
+    const c = await certifyRender(entry.genome);
+    let now = c.checksum, det = c.deterministic, dominance = '1/1';
+    const id = _archiveId(entry);
+    // Classify from the single pass; the non-alarm verdicts (OK / KNOWN-DRIFT) need no escalation.
+    const classify = (val) => (val === stored) ? 'OK'
+      : (baseline && val.startsWith(baseline)) ? 'KNOWN-DRIFT'
+      : baseline ? 'DRIFT-MOVED' : 'NEW-DRIFT';
+    let status = classify(now);
+    // Before ANY alarm (DRIFT-MOVED / NEW-DRIFT), re-verify with a dominant pass — a soft-canonical score can
+    // land on a neighbour checksum on one pass, which must NOT be mistaken for a real regression.
+    if (status === 'DRIFT-MOVED' || status === 'NEW-DRIFT') {
+      const dom = await _dominantChecksum(entry.genome, 7);
+      now = dom.checksum; dominance = dom.dominance; det = (dom.spread === 1);
+      status = classify(now);
+    }
+    if (status === 'OK') ok++;
+    else if (status === 'KNOWN-DRIFT') knownDrift++;
+    else if (status === 'DRIFT-MOVED') { driftMoved++; alarms.push({ genNum, id, title: entry.title, status, dominance, stored: stored.slice(0,12), baseline, now: now.slice(0,12) }); }
+    else { newDrift++; alarms.push({ genNum, id, title: entry.title, status, dominance, stored: stored.slice(0,12), now: now.slice(0,12) }); }
+    rows.push({ gen: genNum, day: entry.day ?? '—', title: (entry.title || '').slice(0, 34),
+      eng: entry.certificate.engineVersion, det, dom: dominance, status,
+      stored: stored.slice(0, 10), now: now.slice(0, 10) });
+  }
+
+  const pass = (newDrift === 0 && driftMoved === 0);
+  const result = { engineVersion: ENGINE_VERSION, checked: rows.length, ok, knownDrift, driftMoved, newDrift, pass, rows, alarms };
+  if (verbose) {
+    try { console.table(rows); } catch (e) {}
+    const tag = pass ? 'C2-GREEN ✓' : 'C2-ALARM ✗';
+    console.log(`${tag} — engine ${ENGINE_VERSION}: checked ${rows.length} · OK ${ok} · known-drift ${knownDrift}`
+      + ` · drift-moved ${driftMoved} · NEW-DRIFT ${newDrift}`);
+    if (!pass) alarms.forEach(a => console.warn(`  ${a.status}  gen ${a.genNum} (${a.id}) "${a.title}"  stored ${a.stored} -> now ${a.now}`));
+  }
+  return result;
+}
+
 function resetLineage() {
   stopAnimation();
   likedGenomes = [];
