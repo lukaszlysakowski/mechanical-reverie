@@ -481,7 +481,7 @@ let W = canvas.width, H = canvas.height;
 // distinct from his line-art ('vectors'/'gaussquad'). NOT in MECH_CHARS / not mutation-reachable -> drawMechanical
 // gains one if; every archive checksum unchanged. Deterministic (renderRng + genome, no Math.random); opaque ->
 // hard-canonical.
-const ENGINE_VERSION = 'v3.37.0';
+const ENGINE_VERSION = 'v3.38.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -4057,6 +4057,85 @@ function drawPixelLayer(g, pal, t) {
         const G = Math.round(bg[1] + (gg - bg[1]) * b);
         const B = Math.round(bg[2] + (bl - bg[2]) * b);
         ctx.fillStyle = `rgb(${R},${G},${B})`;
+        ctx.fillRect(px, py, cell, cell);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+  } else if (char === 'rgbshift') {
+    // RGBSHIFT — MARCK (Marc Egger), "RGB Installation" and the figure-behind-the-screen works that Noah names
+    // the artist who "got me hooked on the digital genre years ago" (@Noahbolanowski, 2026-12-02). MARCK sets a
+    // human body on a glowing screen sunk into a dark box in a wall, the screen's light bleeding out as a halo —
+    // the physical/digital boundary made of light. The engine's FIRST additive RGB channel-separation: a luminous
+    // head-and-shoulders figure sampled at THREE spatially-offset positions — a red ghost, a green ghost, a blue
+    // ghost — composited ADDITIVELY over a cool screen-black, so the channels re-converge toward white in the
+    // body's core and fringe into pure R/G/B at the misregistered edges (the "RGB Installation"): the body caught
+    // in the screen's additive colour. The glowing panel sits in a darker wall; its light bleeds past the frame as
+    // a cool halo (MARCK's lightbox). The SHIFT is the register lever — tight = a coherent figure, wide = the body
+    // dissolving into RGB ghosts. Params: rsBg · rsWall · rsShift · rsAngle · rsRed · rsGreen · rsBlue · rsFigScale
+    // · rsFigY · rsHalo · rsScan · rsScanN · rsTurb · rsScaleN · rsGrain · rsPanel · rsFrame · rsCell. Opt-in (NOT
+    // in PIXEL_CHARS / not mutation-reachable), additive, C2-safe. Deterministic (seeded renderRng + noise, no
+    // Math.random); every fill OPAQUE → hard-canonical.
+    const hx = (h) => { h = (h || '#000').replace('#',''); if (h.length===3) h = h.split('').map(c=>c+c).join('');
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; };
+    const bg   = hx(g.rsBg   || '#06070c');
+    const wall = hx(g.rsWall || '#0a090c');
+    const rc   = hx(g.rsRed   || '#ec1a28');
+    const gc   = hx(g.rsGreen || '#1ae646');
+    const bc   = hx(g.rsBlue  || '#2c5af0');
+    const shiftPx = Math.max(0, (g.rsShift ?? 0.05)) * W;        // channel separation — THE register lever
+    const ang  = (g.rsAngle ?? 0.05);
+    const sdx = Math.cos(ang) * shiftPx, sdy = Math.sin(ang) * shiftPx;
+    const figS = clamp(g.rsFigScale ?? 1.0, 0.5, 1.8);
+    const figY = clamp(g.rsFigY ?? 0.66, 0.4, 0.85);
+    const halo = clamp(g.rsHalo ?? 0.5, 0, 1.2);
+    const scanK = clamp(g.rsScan ?? 0.22, 0, 0.7);
+    const scanN = clamp(Math.round(g.rsScanN ?? 170), 40, 520);
+    const turb = clamp(g.rsTurb ?? 0.5, 0, 1.4);
+    const nsc  = (g.rsScaleN ?? 0.0042);
+    const grainK = clamp(g.rsGrain ?? 0.25, 0, 0.7);
+    const cell = Math.max(2, Math.round(g.rsCell || 3));
+    const frame = g.rsFrame !== false;
+    const pan  = clamp(g.rsPanel ?? 0.1, 0, 0.3);               // panel inset from each edge (the wall border)
+    const pL = pan * W, pR = (1 - pan) * W, pT = pan * 0.8 * H, pB = (1 - pan * 0.8) * H;
+    const scanPitch = Math.PI * 2 * scanN / H;
+    const warpAmt = turb * 34;
+    const ox = renderRng() * 1000 - 500, oy = renderRng() * 1000 - 500;
+    // head-and-shoulders bust field → [0,1], a CONNECTED mass (head max shoulders), warped to a screen-body edge
+    const bust = (sx, sy) => {
+      const nx = sx / W, ny = sy / H;
+      const hX = (nx - 0.5) / (0.090 * figS), hY = (ny - (figY - 0.30)) / (0.115 * figS);
+      const head = Math.exp(-(hX*hX + hY*hY));
+      const tX = (nx - 0.5) / (0.255 * figS), tY = (ny - (figY + 0.06)) / (0.300 * figS);
+      const torso = Math.exp(-(tX*tX + tY*tY));
+      return Math.max(head, torso * 0.96);
+    };
+    const soft = (v) => { v = clamp((v - 0.16) / 0.46, 0, 1); return v * v * (3 - 2 * v); };
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = `rgb(${wall[0]},${wall[1]},${wall[2]})`; ctx.fillRect(0, 0, W, H);
+    for (let py = 0; py < H; py += cell) {
+      for (let px = 0; px < W; px += cell) {
+        const inPanel = !frame || (px >= pL && px <= pR && py >= pT && py <= pB);
+        // domain warp — SAME for all three channels, so this is ONE body that has been split, not three blobs
+        const wx = noise.noise2D((px + ox) * nsc, (py + oy) * nsc) * warpAmt;
+        const wy = noise.noise2D((px + ox + 99) * nsc, (py + oy - 70) * nsc) * warpAmt;
+        let rCh = 0, gCh = 0, bCh = 0;
+        if (inPanel) {
+          const grain = 1 - grainK * (0.5 - 0.5 * noise.noise2D((px + ox) * 0.08, (py + oy) * 0.22));
+          rCh = soft(bust(px - sdx + wx, py - sdy + wy)) * grain;   // red ghost — shifted one way
+          gCh = soft(bust(px + wx,       py + wy))       * grain;   // green — centred
+          bCh = soft(bust(px + sdx + wx, py + sdy + wy)) * grain;   // blue ghost — shifted the other way
+        }
+        // broad cool halo = the box's light bleeding onto the wall (reaches past the panel edge)
+        const bX = (px / W - 0.5) / 0.42, bY = (py / H - (figY - 0.12)) / 0.50;
+        const bleed = Math.exp(-(bX*bX + bY*bY)) * halo;
+        const base = inPanel ? bg : wall;
+        let R = base[0] + rc[0]*rCh + gc[0]*gCh + bc[0]*bCh + 150*bleed*0.55;
+        let G = base[1] + rc[1]*rCh + gc[1]*gCh + bc[1]*bCh + 170*bleed*0.60;
+        let B = base[2] + rc[2]*rCh + gc[2]*gCh + bc[2]*bCh + 210*bleed*0.72;
+        const scan = 1 - scanK * (0.5 + 0.5 * Math.cos(py * scanPitch));   // CRT scanlines across the whole face
+        R *= scan; G *= scan; B *= scan;
+        ctx.fillStyle = `rgb(${clamp(Math.round(R),0,255)},${clamp(Math.round(G),0,255)},${clamp(Math.round(B),0,255)})`;
         ctx.fillRect(px, py, cell, cell);
       }
     }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "concepts": [
     {
       "id": "bell-labs",
@@ -705,6 +705,10 @@
         {
           "gen": 171,
           "why": "Day 164 'Behind the Glass' (Joanie Lemercier, 'Lightfall' 2024) = the engine's FIRST volumetric / atmospheric-light form: light pulled OFF the screen into the air. The missing pole of this room — its others render light ON a screen."
+        },
+        {
+          "gen": 176,
+          "why": "The Body Behind the Glass — MARCK pulls the screen's light OFF the glass into the room: the glowing figure's halo bleeds past its frame onto the wall (the lightbox in a wall). The room's thesis — light as the medium, not the subject — rendered as additive RGB screen-light leaking into physical space."
         }
       ]
     },
@@ -740,6 +744,10 @@
         {
           "gen": 170,
           "why": "JODI (Heemskerk/Paesmans), net.art's most radical gesture — the browser broken on purpose, the work hidden in the view-source; the net.art GESTURE to Day 162's display furniture (console), together opening the vein"
+        },
+        {
+          "gen": 176,
+          "why": "MARCK's physical-digital installation: the human body held ON a glowing screen embedded in architecture. The 'rgbshift' debut joins 'console' (the screen-wall) and the JODI 'sourcecode' terminal — the screen as an object in real space, the network made physical."
         }
       ]
     },

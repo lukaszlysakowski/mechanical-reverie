@@ -13131,5 +13131,120 @@
     "keyDetails": "Keith Haring, Untitled (1987) — his imagery built as a video game for the computer. NB original thread, 6 likes.",
     "description": "Keith Haring's Untitled (1987) was a video game: his bold black-contoured, flat-colour iconography built for the computer screen. NB quotes Haring — \"My images are perfect for a computer, and a video game is accessible to everyone\" — framing the commission as a way for the imagery to survive beyond his fame and mortality (one of three 2026-11-30 originals, alongside the Art Basel Miami 2002 digital-art curation and the Patric Prince / V&A 2008 donation corrections). The engine already owns the Haring mark: 'radiance' debuted on Day 153 as flat colour on black. So today is a RESTRAINT render, not a new character (Days 165-166 were new marks, 167 a restraint) — radiance recoloured to the Deluxe-Paint register (cyan, yellow, green, orange, magenta, blue) and, for the first time, flipped onto Haring's vivid RED ground: the deliberate LIGHT rotation after six dark-ground days. Translate, don't trace — not his figures but a field of radiant bursts (his radiant-baby aura marks) scattered across the red screen. radBlackChance lifted to 0.32 so heavy black contour bursts carry Haring's bold-outline signature; wMechanical 0.90 foregrounds the mark, vignette 0 keeps the flat bright screen. Hard-canonical 12/12.",
     "condensedReason": "Keith Haring's Untitled (1987) was a video game: his bold black-contoured, flat-colour iconography built for the computer screen. NB quotes Haring — \"My images are perfect for a computer, and a video game is accessible to everyone\" — framing the commission as a way for the imagery to survive beyond his fame and mortality (one of three 2026-11-30 originals, alongside the Art Basel Miami 2002 digital-art curation and the Patric Prince / V&A 2008 donation corrections). The engine already owns the Haring mark: 'radiance' debuted on Day 153 as flat colour on black. So today is a RESTRAINT render, not a new character (Days 165-166 were new marks, 167 a restraint) — radiance recoloured to the Deluxe-Paint register (cyan, yellow, green, orange, magenta, blue) and, for the first time, flipped onto Haring's vivid RED ground: the deliberate LIGHT rotation after six dark-ground days. Translate, don't trace — not his figures but a field of radiant bursts (his radiant-baby aura marks) scattered across the red screen. radBlackChance lifted to 0.32 so heavy black contour bursts carry Haring's bold-outline signature; wMechanical 0.90 foregrounds the mark, vignette 0 keeps the flat bright screen. Hard-canonical 12/12."
+  },
+  {
+    "day": 169,
+    "date": "2026-12-02",
+    "title": "The Body Behind the Glass",
+    "filename": "mechanical-reverie-day-169-the-body-behind-the-glass-2026-12-02.png",
+    "fitness": 6.625,
+    "genome": {
+      "gridCols": 16,
+      "gridRows": 7,
+      "cellPadding": 0.13459297877373289,
+      "rotation": 0,
+      "globalRotation": 0,
+      "paletteIndex": 9,
+      "bgDarkness": 0.08,
+      "gearDensity": 0.6378696521712526,
+      "gearComplexity": 12,
+      "chainFrequency": 0.12267852103167269,
+      "pixelDensity": 0.7788170944434238,
+      "pixelSize": 5,
+      "flowScale": 0.006073879794579058,
+      "flowStrength": 2.4598802211841786,
+      "particleCount": 1355,
+      "clockSpeed": 0.0023290716160466875,
+      "oscillation": 2.617843417434371,
+      "wMechanical": 0.05,
+      "wPixel": 0.9,
+      "wFlow": 0.05,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 0.604274182014831,
+      "hatchSpacing": 9.63500748739346,
+      "pixelCharacter": "rgbshift",
+      "flowCharacter": "transit",
+      "mechanicalCharacter": "console",
+      "symmetry": 0,
+      "layerCount": 6,
+      "noiseOctaves": 4,
+      "noiseSeed": 202,
+      "renderSeed": 202,
+      "disorder": 0.1,
+      "disorderMode": "uniform",
+      "disorderAngle": 3.374766334855697,
+      "paletteColors": [
+        "#06070c",
+        "#1b2436",
+        "#c9d2dc",
+        "#ec1a28",
+        "#1ae646",
+        "#0a090c",
+        "#2c5af0",
+        "#e8ddc9"
+      ],
+      "vignetteStrength": 0,
+      "rsBg": "#06070c",
+      "rsWall": "#0a090c",
+      "rsRed": "#b4141e",
+      "rsGreen": "#12992f",
+      "rsBlue": "#2240b8",
+      "rsShift": 0.09,
+      "rsAngle": 0.05,
+      "rsFigScale": 0.95,
+      "rsFigY": 0.66,
+      "rsHalo": 0.38,
+      "rsScan": 0.18,
+      "rsScanN": 170,
+      "rsTurb": 0.5,
+      "rsScaleN": 0.0042,
+      "rsGrain": 0.25,
+      "rsPanel": 0.1,
+      "rsFrame": true,
+      "rsCell": 3
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "f061909dfc14cce99745fbfa9f6af5d3037ae2a43ce17bf99dcc1f5f55c0e120",
+      "engineVersion": "v3.38.0",
+      "renderSeed": 202,
+      "noiseSeed": 202,
+      "checksumStability": "dominant 9/9 — opaque fills, deterministic by genome+seeds"
+    },
+    "curatorial": {
+      "source": "MARCK (Marc Egger) 'RGB Installation' + lightbox works; NB thread 2026-12-02",
+      "character": "rgbshift (NEW, v3.38.0) — the engine's first additive RGB channel-separation",
+      "condensedReason": "On 2026-12-02 NB posted a three-part ‘history repeats itself’ thread spined on MARCK (Marc Egger), the Swiss artist who for decades has set human figures on glowing screens sunk into physical architecture — bodies caught behind glass, the screen’s light bleeding into real space. The lead work, ‘RGB Installation,’ embeds live CRT monitors hissing additive colour into a migrant’s overloaded Mercedes; a companion lightbox holds a woman smoking on a screen set deep in a wooden box, its glow spilling onto the wall. NB names MARCK ‘the artist who got me hooked on the digital genre years ago’ — a foundational-influence signal (the JODI/Blake class). The engine owned no RGB channel-separation mark, so Day 169 debuts one: ‘rgbshift’ (v3.38.0), the engine’s FIRST additive RGB separation — a luminous head-and-shoulders figure sampled at three offset positions (a red ghost, a green ghost, a blue ghost) composited additively over a cool screen-black, so the channels reconverge toward white in the body’s core and fringe into pure R/G/B at the misregistered edges. The register lever (rsShift 0.09) is pushed WIDE — the curator’s pick — so the body dissolves into its channel-ghosts and the head splits into three legible lobes: MARCK’s ‘RGB Installation’ spoken in the engine’s own vocabulary. CRT scanlines, a cool light-bleed halo (the box glowing into the room), wPixel 0.90 for a PURE debut. Hard-canonical 9/9, fitness 6.625."
+    },
+    "tweetSummary": "Three-part 'history repeats itself' thread spined on MARCK, whom NB calls the artist who got him hooked on the digital genre. Lead post = 'RGB Installation'; paired with Yatreda (cultural memory) and a Deborah Hay 1966 dance excerpt.",
+    "keyArtists": [
+      {
+        "name": "MARCK (Marc Egger)",
+        "role": "Swiss video/installation artist, physical-digital, 'RGB Installation'",
+        "relevance": "Foundational personal influence named by NB; namesake of the new 'rgbshift' mark."
+      },
+      {
+        "name": "Yatreda",
+        "role": "Ethiopian digital-art collective (cultural memory)",
+        "relevance": "The thread's 'core deviation' counterpart to MARCK."
+      },
+      {
+        "name": "Deborah Hay",
+        "role": "Judson Dance Theater, 'Solo' (1966)",
+        "relevance": "Frames the 'history repeats' motif (highest-engagement post, a dance video)."
+      }
+    ],
+    "themes": [
+      "physical-digital intersection",
+      "RGB additive colour / channel separation",
+      "the figure behind glass",
+      "light as physical medium",
+      "history repeats"
+    ],
+    "keyDetails": "MARCK (Marc Egger), 'RGB Installation' — physical-digital video art; 3 originals, 51/15/5 likes. Named a foundational influence; new 'rgbshift' mark (v3.38.0).",
+    "description": "On 2026-12-02 NB posted a three-part ‘history repeats itself’ thread spined on MARCK (Marc Egger), the Swiss artist who for decades has set human figures on glowing screens sunk into physical architecture — bodies caught behind glass, the screen’s light bleeding into real space. The lead work, ‘RGB Installation,’ embeds live CRT monitors hissing additive colour into a migrant’s overloaded Mercedes; a companion lightbox holds a woman smoking on a screen set deep in a wooden box, its glow spilling onto the wall. NB names MARCK ‘the artist who got me hooked on the digital genre years ago’ — a foundational-influence signal (the JODI/Blake class). The engine owned no RGB channel-separation mark, so Day 169 debuts one: ‘rgbshift’ (v3.38.0), the engine’s FIRST additive RGB separation — a luminous head-and-shoulders figure sampled at three offset positions (a red ghost, a green ghost, a blue ghost) composited additively over a cool screen-black, so the channels reconverge toward white in the body’s core and fringe into pure R/G/B at the misregistered edges. The register lever (rsShift 0.09) is pushed WIDE — the curator’s pick — so the body dissolves into its channel-ghosts and the head splits into three legible lobes: MARCK’s ‘RGB Installation’ spoken in the engine’s own vocabulary. CRT scanlines, a cool light-bleed halo (the box glowing into the room), wPixel 0.90 for a PURE debut. Hard-canonical 9/9, fitness 6.625.",
+    "condensedReason": "On 2026-12-02 NB posted a three-part ‘history repeats itself’ thread spined on MARCK (Marc Egger), the Swiss artist who for decades has set human figures on glowing screens sunk into physical architecture — bodies caught behind glass, the screen’s light bleeding into real space. The lead work, ‘RGB Installation,’ embeds live CRT monitors hissing additive colour into a migrant’s overloaded Mercedes; a companion lightbox holds a woman smoking on a screen set deep in a wooden box, its glow spilling onto the wall. NB names MARCK ‘the artist who got me hooked on the digital genre years ago’ — a foundational-influence signal (the JODI/Blake class). The engine owned no RGB channel-separation mark, so Day 169 debuts one: ‘rgbshift’ (v3.38.0), the engine’s FIRST additive RGB separation — a luminous head-and-shoulders figure sampled at three offset positions (a red ghost, a green ghost, a blue ghost) composited additively over a cool screen-black, so the channels reconverge toward white in the body’s core and fringe into pure R/G/B at the misregistered edges. The register lever (rsShift 0.09) is pushed WIDE — the curator’s pick — so the body dissolves into its channel-ghosts and the head splits into three legible lobes: MARCK’s ‘RGB Installation’ spoken in the engine’s own vocabulary. CRT scanlines, a cool light-bleed halo (the box glowing into the room), wPixel 0.90 for a PURE debut. Hard-canonical 9/9, fitness 6.625."
   }
 ]
