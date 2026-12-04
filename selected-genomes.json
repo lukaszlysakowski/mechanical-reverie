@@ -13246,5 +13246,107 @@
     "keyDetails": "MARCK (Marc Egger), 'RGB Installation' — physical-digital video art; 3 originals, 51/15/5 likes. Named a foundational influence; new 'rgbshift' mark (v3.38.0).",
     "description": "On 2026-12-02 NB posted a three-part ‘history repeats itself’ thread spined on MARCK (Marc Egger), the Swiss artist who for decades has set human figures on glowing screens sunk into physical architecture — bodies caught behind glass, the screen’s light bleeding into real space. The lead work, ‘RGB Installation,’ embeds live CRT monitors hissing additive colour into a migrant’s overloaded Mercedes; a companion lightbox holds a woman smoking on a screen set deep in a wooden box, its glow spilling onto the wall. NB names MARCK ‘the artist who got me hooked on the digital genre years ago’ — a foundational-influence signal (the JODI/Blake class). The engine owned no RGB channel-separation mark, so Day 169 debuts one: ‘rgbshift’ (v3.38.0), the engine’s FIRST additive RGB separation — a luminous head-and-shoulders figure sampled at three offset positions (a red ghost, a green ghost, a blue ghost) composited additively over a cool screen-black, so the channels reconverge toward white in the body’s core and fringe into pure R/G/B at the misregistered edges. The register lever (rsShift 0.09) is pushed WIDE — the curator’s pick — so the body dissolves into its channel-ghosts and the head splits into three legible lobes: MARCK’s ‘RGB Installation’ spoken in the engine’s own vocabulary. CRT scanlines, a cool light-bleed halo (the box glowing into the room), wPixel 0.90 for a PURE debut. Hard-canonical 9/9, fitness 6.625.",
     "condensedReason": "On 2026-12-02 NB posted a three-part ‘history repeats itself’ thread spined on MARCK (Marc Egger), the Swiss artist who for decades has set human figures on glowing screens sunk into physical architecture — bodies caught behind glass, the screen’s light bleeding into real space. The lead work, ‘RGB Installation,’ embeds live CRT monitors hissing additive colour into a migrant’s overloaded Mercedes; a companion lightbox holds a woman smoking on a screen set deep in a wooden box, its glow spilling onto the wall. NB names MARCK ‘the artist who got me hooked on the digital genre years ago’ — a foundational-influence signal (the JODI/Blake class). The engine owned no RGB channel-separation mark, so Day 169 debuts one: ‘rgbshift’ (v3.38.0), the engine’s FIRST additive RGB separation — a luminous head-and-shoulders figure sampled at three offset positions (a red ghost, a green ghost, a blue ghost) composited additively over a cool screen-black, so the channels reconverge toward white in the body’s core and fringe into pure R/G/B at the misregistered edges. The register lever (rsShift 0.09) is pushed WIDE — the curator’s pick — so the body dissolves into its channel-ghosts and the head splits into three legible lobes: MARCK’s ‘RGB Installation’ spoken in the engine’s own vocabulary. CRT scanlines, a cool light-bleed halo (the box glowing into the room), wPixel 0.90 for a PURE debut. Hard-canonical 9/9, fitness 6.625."
+  },
+  {
+    "day": 170,
+    "date": "2026-12-03",
+    "title": "A Score for Points of Light",
+    "filename": "mechanical-reverie-day-170-a-score-for-points-of-light-2026-12-03.png",
+    "fitness": 6.625,
+    "genome": {
+      "gridCols": 16,
+      "gridRows": 12,
+      "cellPadding": 0.060569745956977256,
+      "rotation": 0,
+      "globalRotation": 0,
+      "paletteIndex": 9,
+      "bgDarkness": 0.9,
+      "gearDensity": 0.6,
+      "gearComplexity": 20,
+      "chainFrequency": 0.9796644294651196,
+      "pixelDensity": 0.713805552656937,
+      "pixelSize": 7,
+      "flowScale": 0.003983155464992587,
+      "flowStrength": 1.6432039480200515,
+      "particleCount": 1351,
+      "clockSpeed": 0.01,
+      "oscillation": 1.0535325161632518,
+      "wMechanical": 0.9,
+      "wPixel": 0.05,
+      "wFlow": 0.05,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 2.509180870916108,
+      "hatchSpacing": 18.434480556503264,
+      "pixelCharacter": "grain",
+      "flowCharacter": "transit",
+      "mechanicalCharacter": "led",
+      "symmetry": 0,
+      "layerCount": 6,
+      "noiseOctaves": 3,
+      "noiseSeed": 777,
+      "renderSeed": 777,
+      "disorder": 0.1,
+      "disorderMode": "uniform",
+      "disorderAngle": 4.7855351867926545,
+      "paletteColors": [
+        "#2a1a6e",
+        "#6a2fb0",
+        "#c03fb0",
+        "#2f8fd8",
+        "#4fd3f0",
+        "#05060a",
+        "#ffd56a",
+        "#ffffff"
+      ],
+      "vignetteStrength": 0
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "8e4de074f4cfaae1f4f45c71609169ea617f96d5dd106b0689004b5cc241ab96",
+      "engineVersion": "v3.38.0",
+      "renderSeed": 777,
+      "noiseSeed": 777,
+      "checksumStability": "dominant 15/15 — led uses alpha but brightness is deterministic; stable"
+    },
+    "curatorial": {
+      "source": "Leo Villareal 'Column 6' + NB 'Light Installations' favorites (Margulies Collection, Miami); NB 2026-12-02 (cooked 12-03)",
+      "character": "led (owned) — RESTRAINT render; Villareal's software-sequenced LED light",
+      "condensedReason": "On 2026-12-02 NB posted ‘Few Favorites from Light Installations (2026-27)’ — a VernissageTV walkthrough of the show at The Margulies Collection at the Warehouse, Miami — naming Leo Villareal’s ‘Column 6’ (2005), Tony Oursler’s ‘Coo’ (2003), Jon Kessler’s ‘Global Village Idiot’ (2003), and Doug Aitken’s ‘Plateau’ (2002). The thread was overlooked on Day 169 (which cooked the later MARCK thread); 2026-12-03 was itself a rest day, so this recovers it. Leo Villareal leads: a generative-light artist (The Bay Lights, Multiverse) who writes software to sequence arrays of LEDs — points of light at individually-computed brightness running slow algorithmic patterns. His practice IS the project’s own canonical-seeds / The Program doctrine made literal in light: the artist writes the program, the program drives the glow. RESTRAINT render, no new character — Day 169 debuted ‘rgbshift’, so the self-regulating cadence calls for restraint, and the engine already owns the mark. The ‘led’ dot-matrix carries Villareal exactly: a grid of glowing light-points whose brightness is a noise field (the generative sequence), lit cells drawn at the palette’s bright bands with a black gap-band, on deep black. The curator picked #4 — Villareal’s RGB ‘Multiverse’ register (amber + cyan + white points) — over the cool-white ‘Column 6’ reads, the richest and most recognizably his. The brightness field raises emergent light-clusters out of the dark (an amber mass, cyan blocks), the accidental forms a sequenced light-wall throws. 15/15 stable `8e4de074`, fitness 6.625, engine v3.38.0 (no render change)."
+    },
+    "tweetSummary": "NB's 'Few Favorites from Light Installations (2026-27)' — a walkthrough of the Margulies Collection show, led by Leo Villareal 'Column 6' (2005), with Oursler, Kessler, Aitken. Overlooked on Day 169; 12-03 was a rest day.",
+    "keyArtists": [
+      {
+        "name": "Leo Villareal",
+        "role": "generative-light / LED artist (The Bay Lights, Multiverse)",
+        "relevance": "Lead of the favorites; software-sequenced LED light = the piece's core + The Program doctrine."
+      },
+      {
+        "name": "Tony Oursler",
+        "role": "projection/video, 'Coo' (2003)",
+        "relevance": "Already in Light as Medium (gen 79)."
+      },
+      {
+        "name": "Jon Kessler",
+        "role": "kinetic media sculpture, 'Global Village Idiot' (2003)",
+        "relevance": "In the favorites."
+      },
+      {
+        "name": "Doug Aitken",
+        "role": "light/environment, 'Plateau' (2002)",
+        "relevance": "In the favorites."
+      }
+    ],
+    "themes": [
+      "sequenced LED light / points of light",
+      "software as medium",
+      "light as physical medium",
+      "generative brightness field",
+      "emergent forms from a grid"
+    ],
+    "keyDetails": "Leo Villareal 'Column 6' (2005) + Oursler/Kessler/Aitken, from NB's 'Light Installations' favorites (Margulies Collection, Miami) — 5 likes. Overlooked on Day 169; cooked 2026-12-03.",
+    "description": "On 2026-12-02 NB posted ‘Few Favorites from Light Installations (2026-27)’ — a VernissageTV walkthrough of the show at The Margulies Collection at the Warehouse, Miami — naming Leo Villareal’s ‘Column 6’ (2005), Tony Oursler’s ‘Coo’ (2003), Jon Kessler’s ‘Global Village Idiot’ (2003), and Doug Aitken’s ‘Plateau’ (2002). The thread was overlooked on Day 169 (which cooked the later MARCK thread); 2026-12-03 was itself a rest day, so this recovers it. Leo Villareal leads: a generative-light artist (The Bay Lights, Multiverse) who writes software to sequence arrays of LEDs — points of light at individually-computed brightness running slow algorithmic patterns. His practice IS the project’s own canonical-seeds / The Program doctrine made literal in light: the artist writes the program, the program drives the glow. RESTRAINT render, no new character — Day 169 debuted ‘rgbshift’, so the self-regulating cadence calls for restraint, and the engine already owns the mark. The ‘led’ dot-matrix carries Villareal exactly: a grid of glowing light-points whose brightness is a noise field (the generative sequence), lit cells drawn at the palette’s bright bands with a black gap-band, on deep black. The curator picked #4 — Villareal’s RGB ‘Multiverse’ register (amber + cyan + white points) — over the cool-white ‘Column 6’ reads, the richest and most recognizably his. The brightness field raises emergent light-clusters out of the dark (an amber mass, cyan blocks), the accidental forms a sequenced light-wall throws. 15/15 stable `8e4de074`, fitness 6.625, engine v3.38.0 (no render change).",
+    "condensedReason": "On 2026-12-02 NB posted ‘Few Favorites from Light Installations (2026-27)’ — a VernissageTV walkthrough of the show at The Margulies Collection at the Warehouse, Miami — naming Leo Villareal’s ‘Column 6’ (2005), Tony Oursler’s ‘Coo’ (2003), Jon Kessler’s ‘Global Village Idiot’ (2003), and Doug Aitken’s ‘Plateau’ (2002). The thread was overlooked on Day 169 (which cooked the later MARCK thread); 2026-12-03 was itself a rest day, so this recovers it. Leo Villareal leads: a generative-light artist (The Bay Lights, Multiverse) who writes software to sequence arrays of LEDs — points of light at individually-computed brightness running slow algorithmic patterns. His practice IS the project’s own canonical-seeds / The Program doctrine made literal in light: the artist writes the program, the program drives the glow. RESTRAINT render, no new character — Day 169 debuted ‘rgbshift’, so the self-regulating cadence calls for restraint, and the engine already owns the mark. The ‘led’ dot-matrix carries Villareal exactly: a grid of glowing light-points whose brightness is a noise field (the generative sequence), lit cells drawn at the palette’s bright bands with a black gap-band, on deep black. The curator picked #4 — Villareal’s RGB ‘Multiverse’ register (amber + cyan + white points) — over the cool-white ‘Column 6’ reads, the richest and most recognizably his. The brightness field raises emergent light-clusters out of the dark (an amber mass, cyan blocks), the accidental forms a sequenced light-wall throws. 15/15 stable `8e4de074`, fitness 6.625, engine v3.38.0 (no render change)."
   }
 ]

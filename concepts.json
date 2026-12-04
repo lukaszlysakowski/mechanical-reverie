@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "concepts": [
     {
       "id": "bell-labs",
@@ -709,6 +709,10 @@
         {
           "gen": 176,
           "why": "The Body Behind the Glass — MARCK pulls the screen's light OFF the glass into the room: the glowing figure's halo bleeds past its frame onto the wall (the lightbox in a wall). The room's thesis — light as the medium, not the subject — rendered as additive RGB screen-light leaking into physical space."
+        },
+        {
+          "gen": 177,
+          "why": "A Score for Points of Light — Leo Villareal's sequenced LED light (from NB's 'Light Installations' favorites, the same Margulies show as Oursler's 'Coo'). The 'led' dot-matrix as points of emitted light on black, their brightness a generative sequence; light IS the medium, the array its instrument."
         }
       ]
     },
@@ -1061,6 +1065,10 @@
         {
           "gen": 174,
           "why": "Tom Leeser, 1985: 'programming is the aesthetic object' — The Program's exact thesis spoken forty years early; the render makes the electronic palette itself the object"
+        },
+        {
+          "gen": 177,
+          "why": "Leo Villareal writes SOFTWARE to sequence his LEDs — the artist is the programmer, the program drives the glow. The brightness field here is that light-score: the canonical-seeds / The Program doctrine made literal in light. 'I write programs. Programs make drawings' — in Villareal's case, make light."
         }
       ]
     },

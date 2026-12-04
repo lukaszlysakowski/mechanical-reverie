@@ -21,7 +21,7 @@
     ]
   },
   "challengeMargin": 0.05,
-  "updated": "2026-12-03T04:52:45Z",
+  "updated": "2026-12-04T02:55:31Z",
   "cells": {
     "mathematical|gear|light": {
       "fitness": 6.775,
@@ -1373,66 +1373,63 @@
       "since": "2026-09-18T03:39:01Z"
     },
     "transit|led|dark": {
-      "fitness": 6.52,
+      "fitness": 6.625,
       "genome": {
-        "gridCols": 9,
-        "gridRows": 3,
-        "cellPadding": 0.09496306527895251,
-        "rotation": 5.80380717292927,
-        "globalRotation": 0.05,
-        "paletteIndex": 10,
-        "bgDarkness": 0.75,
-        "gearDensity": 0.3,
-        "gearComplexity": 22,
-        "chainFrequency": 0.09099691672179255,
-        "pixelDensity": 0.8962265472772992,
-        "pixelSize": 4,
-        "flowScale": 0.013789738187920272,
-        "flowStrength": 1.999431124681696,
-        "particleCount": 1078,
-        "clockSpeed": 0.007716776768570555,
-        "oscillation": 1.1972639788683435,
+        "gridCols": 16,
+        "gridRows": 12,
+        "cellPadding": 0.060569745956977256,
+        "rotation": 0,
+        "globalRotation": 0,
+        "paletteIndex": 9,
+        "bgDarkness": 0.9,
+        "gearDensity": 0.6,
+        "gearComplexity": 20,
+        "chainFrequency": 0.9796644294651196,
+        "pixelDensity": 0.713805552656937,
+        "pixelSize": 7,
+        "flowScale": 0.003983155464992587,
+        "flowStrength": 1.6432039480200515,
+        "particleCount": 1351,
+        "clockSpeed": 0.01,
+        "oscillation": 1.0535325161632518,
         "wMechanical": 0.9,
-        "wPixel": 0.12,
-        "wFlow": 0.12,
-        "wGeometric": 0.12,
-        "wOrganic": 0.12,
-        "wHatch": 0.12,
-        "hatchAngle": 2.0705972886100525,
-        "hatchSpacing": 16.058637794758226,
-        "pixelCharacter": "nested",
+        "wPixel": 0.05,
+        "wFlow": 0.05,
+        "wGeometric": 0.05,
+        "wOrganic": 0.05,
+        "wHatch": 0.05,
+        "hatchAngle": 2.509180870916108,
+        "hatchSpacing": 18.434480556503264,
+        "pixelCharacter": "grain",
         "flowCharacter": "transit",
         "mechanicalCharacter": "led",
         "symmetry": 0,
         "layerCount": 6,
-        "noiseOctaves": 1,
-        "noiseSeed": 1958.624934843367,
-        "renderSeed": 2612908492,
-        "disorder": 0.12,
+        "noiseOctaves": 3,
+        "noiseSeed": 777,
+        "renderSeed": 777,
+        "disorder": 0.1,
         "disorderMode": "uniform",
-        "disorderAngle": 0,
+        "disorderAngle": 4.7855351867926545,
         "paletteColors": [
-          "#565450",
-          "#767066",
-          "#96907f",
-          "#b0a894",
-          "#c8c0ad",
-          "#191914",
-          "#d9a95e",
-          "#efe3c8"
+          "#2a1a6e",
+          "#6a2fb0",
+          "#c03fb0",
+          "#2f8fd8",
+          "#4fd3f0",
+          "#05060a",
+          "#ffd56a",
+          "#ffffff"
         ],
-        "vignetteStrength": 0.5,
-        "stereo": false
+        "vignetteStrength": 0
       },
       "provenance": {
-        "type": "archive-winner",
-        "gen": 113,
-        "day": 108,
-        "date": "2026-08-21",
-        "title": "Rock It Gently",
-        "filename": "mechanical-reverie-day-108-rock-it-gently-2026-08-21.png"
+        "type": "candidate",
+        "source": "Day 170 Villareal led restraint",
+        "day": null,
+        "date": null
       },
-      "since": "2026-08-22T16:01:03Z"
+      "since": "2026-12-04T02:55:31Z"
     },
     "data|circuit|light": {
       "fitness": 6.7355,
@@ -3686,14 +3683,6 @@
     }
   },
   "challengeLog": [
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "biological|led|dark",
-      "challengerFitness": 5.9132,
-      "incumbentFitness": 6.76,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
     {
       "ts": "2026-09-09T19:02:53Z",
       "cell": "biological|led|dark",
@@ -6085,6 +6074,14 @@
       "incumbentFitness": 6.574,
       "result": "held",
       "source": "Day 168 candidates"
+    },
+    {
+      "ts": "2026-12-04T02:55:31Z",
+      "cell": "transit|led|dark",
+      "challengerFitness": 6.625,
+      "incumbentFitness": 6.52,
+      "result": "dethroned",
+      "source": "Day 170 Villareal led restraint"
     }
   ],
   "frontierState": {
