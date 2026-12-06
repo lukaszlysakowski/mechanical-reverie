@@ -13666,5 +13666,92 @@
     "keyDetails": "Pedro Torres, 'The Hole in the Grain', 2026 — transparent-LED, Miró space, astronomical+microscopic scale-collapse. NB original, 3 likes.",
     "description": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Pedro Torres's 'The Hole in the Grain' (2026): drawing on Joan Miró's pictorial space, Torres digitally processes archival imagery of astronomical and microscopic phenomena into abstract moving images on a transparent LED display, collapsing vastly different scales of existence. In a dark gallery the wall shows a dark biomorphic VOID — the 'hole' — ringed by a granular field of light whose density falls off radially: a dense dotted halation close to the void, sparse specks far out, reading at once as a cell nucleus, a seed, a black sun with its corona, and a star field. That radial dust-shell structure around a central void is exactly the engine's owned 'heartdust' (Jean Dupuy's 1968 'Heart Beats Dust', pulse-driven pigment in a cone of light), so Day 173 is a RESTRAINT render — reusing the owned mark rather than minting a new one (cadence after Day 172's 'polarizer' debut calls for restraint, and fidelity over forced variety favours the faithful match). The engine's vertical light-cone is neutralised to a full field and the source centred, the dust ramp set monochrome white-on-near-black (the luminous transparent LED in a dark room). The register lever is hdTurb (clean concentric rings ↔ broken organic grain): the curator picked #4 of six at 0.86 — the ring halo broken into grainy nebular clusters, the scale-collapse at its richest. A second piece for 2026-12-06 (a date-collision with Day 172), explored from the thread at the user's request. Rooms: Light as Medium (emitted LED light as the medium) and The Moving Image. 7/7 hard-canonical 105927fa, engine v3.39.0.",
     "condensedReason": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Pedro Torres's 'The Hole in the Grain' (2026): drawing on Joan Miró's pictorial space, Torres digitally processes archival imagery of astronomical and microscopic phenomena into abstract moving images on a transparent LED display, collapsing vastly different scales of existence. In a dark gallery the wall shows a dark biomorphic VOID — the 'hole' — ringed by a granular field of light whose density falls off radially: a dense dotted halation close to the void, sparse specks far out, reading at once as a cell nucleus, a seed, a black sun with its corona, and a star field. That radial dust-shell structure around a central void is exactly the engine's owned 'heartdust' (Jean Dupuy's 1968 'Heart Beats Dust', pulse-driven pigment in a cone of light), so Day 173 is a RESTRAINT render — reusing the owned mark rather than minting a new one (cadence after Day 172's 'polarizer' debut calls for restraint, and fidelity over forced variety favours the faithful match). The engine's vertical light-cone is neutralised to a full field and the source centred, the dust ramp set monochrome white-on-near-black (the luminous transparent LED in a dark room). The register lever is hdTurb (clean concentric rings ↔ broken organic grain): the curator picked #4 of six at 0.86 — the ring halo broken into grainy nebular clusters, the scale-collapse at its richest. A second piece for 2026-12-06 (a date-collision with Day 172), explored from the thread at the user's request. Rooms: Light as Medium (emitted LED light as the medium) and The Moving Image. 7/7 hard-canonical 105927fa, engine v3.39.0."
+  },
+  {
+    "day": 174,
+    "date": "2026-12-06",
+    "title": "Against the Fading",
+    "filename": "mechanical-reverie-day-174-against-the-fading-2026-12-06.png",
+    "fitness": 6.825,
+    "genome": {
+      "gridCols": 6,
+      "gridRows": 8,
+      "cellPadding": 0.07954267402159644,
+      "rotation": 0,
+      "globalRotation": 0,
+      "paletteIndex": 9,
+      "bgDarkness": 0.82,
+      "gearDensity": 0.5794383101750741,
+      "gearComplexity": 20,
+      "chainFrequency": 0.3463294268926922,
+      "pixelDensity": 0.46803807005724296,
+      "pixelSize": 4,
+      "flowScale": 0.013,
+      "flowStrength": 2.2,
+      "particleCount": 760,
+      "clockSpeed": 0.008510132277171394,
+      "oscillation": 1.1951953049264572,
+      "wMechanical": 0.05,
+      "wPixel": 0.05,
+      "wFlow": 0.9,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 1.4151882679439787,
+      "hatchSpacing": 14.75744247734487,
+      "pixelCharacter": null,
+      "flowCharacter": "vortex",
+      "mechanicalCharacter": "gear",
+      "symmetry": 0,
+      "layerCount": 6,
+      "noiseOctaves": 4,
+      "noiseSeed": 174,
+      "renderSeed": 174,
+      "disorder": 0.72,
+      "disorderMode": "linear",
+      "disorderAngle": 0.35,
+      "vignetteStrength": 0,
+      "paletteColors": [
+        "#3a1e06",
+        "#6e3a0c",
+        "#a85f16",
+        "#d98a24",
+        "#f0b445",
+        "#140a02",
+        "#c4761c",
+        "#ffd47a"
+      ]
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "564fe9de7f94cc016face6a85d386c64d918e173c3d15457549f69680779f3ed",
+      "engineVersion": "v3.39.0",
+      "renderSeed": 174,
+      "noiseSeed": 174,
+      "checksumStability": "dominant 7/7 — hard-canonical; vortex flow-field deterministic by genome+seeds (renderRng)"
+    },
+    "curatorial": {
+      "score": "A",
+      "notes": "RESTRAINT render of owned 'vortex' flow-field — Beak's single-pigment landscape redrawn as filaments of its own extracted earth, dissolving across a LINEAR disorder (fading) axis. The disorder dial = the chamber in reverse. Curator pick D (vortex-dissolving) over a 'wash' glow pair. Third piece for 2026-12-06 (date collision w/ Days 172 & 173), user-requested exploration from the Art Basel thread.",
+      "condensedReason": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Beak Jungki's (백정기) 'Docking Stations No. 1 & No. 2' (2011–ongoing): the Korean artist extracts pigments from the very landscapes he photographs, prints with them, then seals the prints inside oxygen-depleted chambers — steel-pipe scaffolds, nitrogen cylinders, filtration columns — engineered to SLOW the fading of the image, so the apparatus itself becomes an expression of humanity's impermanence. Day 174 translates not the plumbing but the pigment: the landscape redrawn as flowing filaments of its own extracted earth, a single ochre tone across a dim warm ground, denser and brighter at one pole and thinning toward the other where the engine's disorder dial — set to LINEAR mode as a fading axis — lets the image dissolve. The disorder dial is Beak's chamber in reverse: where he slows the fade, the dial performs it. A RESTRAINT render of the owned 'vortex' flow-field, no new character (cadence after Day 172's 'polarizer' debut and Day 173's heartdust reuse; fidelity over forced variety). The curator chose this reading (D) over a softer luminous-glow 'wash' pair, for the way the filaments carry both the materiality (the place drawn in its own earth) and the impermanence (the thinning toward loss). A third piece for 2026-12-06 (a date-collision with Days 172 & 173), explored from the thread at the user's request. Rooms: Order & Disorder (the disorder dial as subject — order collapsing to scatter) and The Swarm (760 filament-gestures as a field, dense at one pole, thinning to the other). 7/7 hard-canonical 564fe9de, engine v3.39.0."
+    },
+    "tweetSummary": "From NB's Art Basel Miami 'Art & Technology' thread (2026-12-06): Beak Jungki, 'Docking Stations No. 1 & No. 2', 2011–ongoing — landscape pigments printed and sealed in oxygen-depleted chambers to slow their fading; the apparatus as an expression of impermanence. Rendered via owned 'vortex' (restraint).",
+    "keyArtists": [
+      {
+        "name": "Beak Jungki (백정기)",
+        "role": "Korean installation artist; oxygen-depleted preservation chambers for landscape-pigment prints",
+        "relevance": "Day 174 source — the single-pigment fading landscape under life support; impermanence as the subject."
+      }
+    ],
+    "themes": [
+      "impermanence / the slow fade",
+      "pigment extracted from the landscape",
+      "preservation apparatus",
+      "the disorder dial as a fading axis",
+      "the landscape redrawn in its own earth"
+    ],
+    "keyDetails": "Beak Jungki, 'Docking Stations No. 1 & No. 2', 2011–ongoing — landscape-pigment prints in oxygen-depleted chambers. NB original, 5 likes.",
+    "description": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Beak Jungki's (백정기) 'Docking Stations No. 1 & No. 2' (2011–ongoing): the Korean artist extracts pigments from the very landscapes he photographs, prints with them, then seals the prints inside oxygen-depleted chambers — steel-pipe scaffolds, nitrogen cylinders, filtration columns — engineered to SLOW the fading of the image, so the apparatus itself becomes an expression of humanity's impermanence. Day 174 translates not the plumbing but the pigment: the landscape redrawn as flowing filaments of its own extracted earth, a single ochre tone across a dim warm ground, denser and brighter at one pole and thinning toward the other where the engine's disorder dial — set to LINEAR mode as a fading axis — lets the image dissolve. The disorder dial is Beak's chamber in reverse: where he slows the fade, the dial performs it. A RESTRAINT render of the owned 'vortex' flow-field, no new character (cadence after Day 172's 'polarizer' debut and Day 173's heartdust reuse; fidelity over forced variety). The curator chose this reading (D) over a softer luminous-glow 'wash' pair, for the way the filaments carry both the materiality (the place drawn in its own earth) and the impermanence (the thinning toward loss). A third piece for 2026-12-06 (a date-collision with Days 172 & 173), explored from the thread at the user's request. Rooms: Order & Disorder (the disorder dial as subject — order collapsing to scatter) and The Swarm (760 filament-gestures as a field, dense at one pole, thinning to the other). 7/7 hard-canonical 564fe9de, engine v3.39.0.",
+    "condensedReason": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Beak Jungki's (백정기) 'Docking Stations No. 1 & No. 2' (2011–ongoing): the Korean artist extracts pigments from the very landscapes he photographs, prints with them, then seals the prints inside oxygen-depleted chambers — steel-pipe scaffolds, nitrogen cylinders, filtration columns — engineered to SLOW the fading of the image, so the apparatus itself becomes an expression of humanity's impermanence. Day 174 translates not the plumbing but the pigment: the landscape redrawn as flowing filaments of its own extracted earth, a single ochre tone across a dim warm ground, denser and brighter at one pole and thinning toward the other where the engine's disorder dial — set to LINEAR mode as a fading axis — lets the image dissolve. The disorder dial is Beak's chamber in reverse: where he slows the fade, the dial performs it. A RESTRAINT render of the owned 'vortex' flow-field, no new character (cadence after Day 172's 'polarizer' debut and Day 173's heartdust reuse; fidelity over forced variety). The curator chose this reading (D) over a softer luminous-glow 'wash' pair, for the way the filaments carry both the materiality (the place drawn in its own earth) and the impermanence (the thinning toward loss). A third piece for 2026-12-06 (a date-collision with Days 172 & 173), explored from the thread at the user's request. Rooms: Order & Disorder (the disorder dial as subject — order collapsing to scatter) and The Swarm (760 filament-gestures as a field, dense at one pole, thinning to the other). 7/7 hard-canonical 564fe9de, engine v3.39.0."
   }
 ]
