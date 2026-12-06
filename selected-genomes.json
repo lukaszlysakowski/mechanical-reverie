@@ -13348,5 +13348,91 @@
     "keyDetails": "Leo Villareal 'Column 6' (2005) + Oursler/Kessler/Aitken, from NB's 'Light Installations' favorites (Margulies Collection, Miami) — 5 likes. Overlooked on Day 169; cooked 2026-12-03.",
     "description": "On 2026-12-02 NB posted ‘Few Favorites from Light Installations (2026-27)’ — a VernissageTV walkthrough of the show at The Margulies Collection at the Warehouse, Miami — naming Leo Villareal’s ‘Column 6’ (2005), Tony Oursler’s ‘Coo’ (2003), Jon Kessler’s ‘Global Village Idiot’ (2003), and Doug Aitken’s ‘Plateau’ (2002). The thread was overlooked on Day 169 (which cooked the later MARCK thread); 2026-12-03 was itself a rest day, so this recovers it. Leo Villareal leads: a generative-light artist (The Bay Lights, Multiverse) who writes software to sequence arrays of LEDs — points of light at individually-computed brightness running slow algorithmic patterns. His practice IS the project’s own canonical-seeds / The Program doctrine made literal in light: the artist writes the program, the program drives the glow. RESTRAINT render, no new character — Day 169 debuted ‘rgbshift’, so the self-regulating cadence calls for restraint, and the engine already owns the mark. The ‘led’ dot-matrix carries Villareal exactly: a grid of glowing light-points whose brightness is a noise field (the generative sequence), lit cells drawn at the palette’s bright bands with a black gap-band, on deep black. The curator picked #4 — Villareal’s RGB ‘Multiverse’ register (amber + cyan + white points) — over the cool-white ‘Column 6’ reads, the richest and most recognizably his. The brightness field raises emergent light-clusters out of the dark (an amber mass, cyan blocks), the accidental forms a sequenced light-wall throws. 15/15 stable `8e4de074`, fitness 6.625, engine v3.38.0 (no render change).",
     "condensedReason": "On 2026-12-02 NB posted ‘Few Favorites from Light Installations (2026-27)’ — a VernissageTV walkthrough of the show at The Margulies Collection at the Warehouse, Miami — naming Leo Villareal’s ‘Column 6’ (2005), Tony Oursler’s ‘Coo’ (2003), Jon Kessler’s ‘Global Village Idiot’ (2003), and Doug Aitken’s ‘Plateau’ (2002). The thread was overlooked on Day 169 (which cooked the later MARCK thread); 2026-12-03 was itself a rest day, so this recovers it. Leo Villareal leads: a generative-light artist (The Bay Lights, Multiverse) who writes software to sequence arrays of LEDs — points of light at individually-computed brightness running slow algorithmic patterns. His practice IS the project’s own canonical-seeds / The Program doctrine made literal in light: the artist writes the program, the program drives the glow. RESTRAINT render, no new character — Day 169 debuted ‘rgbshift’, so the self-regulating cadence calls for restraint, and the engine already owns the mark. The ‘led’ dot-matrix carries Villareal exactly: a grid of glowing light-points whose brightness is a noise field (the generative sequence), lit cells drawn at the palette’s bright bands with a black gap-band, on deep black. The curator picked #4 — Villareal’s RGB ‘Multiverse’ register (amber + cyan + white points) — over the cool-white ‘Column 6’ reads, the richest and most recognizably his. The brightness field raises emergent light-clusters out of the dark (an amber mass, cyan blocks), the accidental forms a sequenced light-wall throws. 15/15 stable `8e4de074`, fitness 6.625, engine v3.38.0 (no render change)."
+  },
+  {
+    "day": 171,
+    "date": "2026-12-04",
+    "title": "The Double-Sided Cinema",
+    "filename": "mechanical-reverie-day-171-the-double-sided-cinema-2026-12-04.png",
+    "fitness": 6.79,
+    "genome": {
+      "paletteIndex": 9,
+      "paletteColors": [
+        "#14c257",
+        "#12cf9a",
+        "#15cfe0",
+        "#2f7bff",
+        "#5a3cf0",
+        "#9b3ce0",
+        "#e23bd0",
+        "#ff8a2e"
+      ],
+      "wFlow": 0.9,
+      "wGeometric": 0.14,
+      "wMechanical": 0.11,
+      "wPixel": 0.12,
+      "wOrganic": 0.13,
+      "wHatch": 0.1,
+      "flowCharacter": "wash",
+      "flowStrength": 2.5,
+      "noiseOctaves": 4,
+      "disorder": 0.16,
+      "disorderMode": "uniform",
+      "symmetry": 0.0,
+      "gridCols": 6,
+      "layerCount": 6,
+      "globalRotation": 0,
+      "rotation": 0,
+      "vignetteStrength": 0,
+      "bgDarkness": 0.2,
+      "noiseSeed": 203,
+      "renderSeed": 203
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "5753e49ad44794c34c2b0dc6e481946ff121b4b498a8c754b2b6c0bf1452f183",
+      "engineVersion": "v3.38.0",
+      "renderSeed": 203,
+      "noiseSeed": 203,
+      "checksumStability": "dominant 9/9 — clean single-layer wash; score deterministic by genome+seeds"
+    },
+    "curatorial": {
+      "source": "Salvaged-Lada double-sided cinema + its Jeremy-Blake LED colour-wall, Art Basel Miami; NB 2026-12-04 (48 likes)",
+      "character": "wash (owned) — RESTRAINT render; Jeremy Blake liquid saturated colourfield",
+      "condensedReason": "On 2026-12-04 Noah read Art Basel Miami through the street, not the booths: '85% of people who attend don't visit the fairs … pop-up public activations are what Basel Miami is about.' The day's lead image (48 likes) was a salvaged Soviet-era blue Lada turned into a double-sided cinema — archival black-and-white footage of a crowd in white Ethiopian dress (reading as Yatreda, the collective he paired with MARCK on Day 169) playing through the windshield, while behind it a towering LED wall ran a molten, liquid, saturated digital colour-field: emerald and cyan dissolving through cobalt into magenta and warm light — a Jeremy Blake colourfield at architectural scale. The engine already owns that mark. flowCharacter 'wash' — its deterministic Blake colourfield of soft saturated gradients dissolving into one another, last performed Day 105 — is exactly this wall, so Day 171 is a RESTRAINT render (Day 169 debuted 'rgbshift', 170 restrained): the mark for this source is not missing, and fidelity over forced variety calls the owned wash back out after ~65 days. A pure wash (wFlow 0.90, every shape layer gated ≤ 0.16) earns the single-character clarity score, 6.79. The curator picked #2 of a six-tile sweep — a cool-dominant spectrum (the wall's green/cyan/cobalt upper mass) carrying one warm magenta note: the wash's 'lighten' compositing floods the whole field to the warmest hue, so a cool-weighted palette reads cleanest and a near-black entry only stamps black pools (dropped). A luminous full-canvas colour ground also breaks the long dark-ground run (Days 162-170). Rooms: Light as Medium (the wall as pure light) and Paik (the salvaged car as screen-as-object, the physical/digital lineage). 9/9 stable 5753e49a, engine v3.38.0 (no render change)."
+    },
+    "tweetSummary": "NB's Art Basel Miami day: '85% never visit the fairs — pop-up public activations are what Basel Miami is about.' Lead image = a salvaged Lada made a double-sided cinema (48 likes), backed by a molten saturated LED colour-wall (a Jeremy-Blake colourfield). Yatreda footage on the windshield extends the Day 169 MARCK physical/digital thread.",
+    "keyArtists": [
+      {
+        "name": "Jeremy Blake",
+        "role": "digital colour-field painter (Winchester, Mod Lang)",
+        "relevance": "The LED wall IS the Blake colourfield — the engine's owned 'wash' mark; a named priority influence."
+      },
+      {
+        "name": "Yatreda ያጥሬዳ",
+        "role": "Ethiopian art collective (archival-tableau video)",
+        "relevance": "The B&W Ethiopian footage reads as Yatreda; NB paired MARCK + Yatreda on Day 169, the thread this extends."
+      },
+      {
+        "name": "MARCK",
+        "role": "physical/digital video-sculpture",
+        "relevance": "Day 169's foundational influence; screen-as-object (a body carrying moving images) continues in the salvaged car."
+      },
+      {
+        "name": "Nam June Paik",
+        "role": "video art / TV-sculpture",
+        "relevance": "Founder of screen-as-object; the room this piece joins for the physical/digital lineage."
+      }
+    ],
+    "themes": [
+      "liquid saturated colour-field (Jeremy Blake)",
+      "physical/digital — screen as object",
+      "light as medium",
+      "art in the wild / public activation",
+      "memory vs pure sensation"
+    ],
+    "keyDetails": "The salvaged-Lada double-sided cinema at Art Basel Miami (NB 2026-12-04, 48 likes); its molten LED colour-wall = the engine's owned 'wash' Blake colourfield.",
+    "description": "On 2026-12-04 Noah read Art Basel Miami through the street, not the booths: '85% of people who attend don't visit the fairs … pop-up public activations are what Basel Miami is about.' The day's lead image (48 likes) was a salvaged Soviet-era blue Lada turned into a double-sided cinema — archival black-and-white footage of a crowd in white Ethiopian dress (reading as Yatreda, the collective he paired with MARCK on Day 169) playing through the windshield, while behind it a towering LED wall ran a molten, liquid, saturated digital colour-field: emerald and cyan dissolving through cobalt into magenta and warm light — a Jeremy Blake colourfield at architectural scale. The engine already owns that mark. flowCharacter 'wash' — its deterministic Blake colourfield of soft saturated gradients dissolving into one another, last performed Day 105 — is exactly this wall, so Day 171 is a RESTRAINT render (Day 169 debuted 'rgbshift', 170 restrained): the mark for this source is not missing, and fidelity over forced variety calls the owned wash back out after ~65 days. A pure wash (wFlow 0.90, every shape layer gated ≤ 0.16) earns the single-character clarity score, 6.79. The curator picked #2 of a six-tile sweep — a cool-dominant spectrum (the wall's green/cyan/cobalt upper mass) carrying one warm magenta note: the wash's 'lighten' compositing floods the whole field to the warmest hue, so a cool-weighted palette reads cleanest and a near-black entry only stamps black pools (dropped). A luminous full-canvas colour ground also breaks the long dark-ground run (Days 162-170). Rooms: Light as Medium (the wall as pure light) and Paik (the salvaged car as screen-as-object, the physical/digital lineage). 9/9 stable 5753e49a, engine v3.38.0 (no render change).",
+    "condensedReason": "On 2026-12-04 Noah read Art Basel Miami through the street, not the booths: '85% of people who attend don't visit the fairs … pop-up public activations are what Basel Miami is about.' The day's lead image (48 likes) was a salvaged Soviet-era blue Lada turned into a double-sided cinema — archival black-and-white footage of a crowd in white Ethiopian dress (reading as Yatreda, the collective he paired with MARCK on Day 169) playing through the windshield, while behind it a towering LED wall ran a molten, liquid, saturated digital colour-field: emerald and cyan dissolving through cobalt into magenta and warm light — a Jeremy Blake colourfield at architectural scale. The engine already owns that mark. flowCharacter 'wash' — its deterministic Blake colourfield of soft saturated gradients dissolving into one another, last performed Day 105 — is exactly this wall, so Day 171 is a RESTRAINT render (Day 169 debuted 'rgbshift', 170 restrained): the mark for this source is not missing, and fidelity over forced variety calls the owned wash back out after ~65 days. A pure wash (wFlow 0.90, every shape layer gated ≤ 0.16) earns the single-character clarity score, 6.79. The curator picked #2 of a six-tile sweep — a cool-dominant spectrum (the wall's green/cyan/cobalt upper mass) carrying one warm magenta note: the wash's 'lighten' compositing floods the whole field to the warmest hue, so a cool-weighted palette reads cleanest and a near-black entry only stamps black pools (dropped). A luminous full-canvas colour ground also breaks the long dark-ground run (Days 162-170). Rooms: Light as Medium (the wall as pure light) and Paik (the salvaged car as screen-as-object, the physical/digital lineage). 9/9 stable 5753e49a, engine v3.38.0 (no render change)."
   }
 ]
