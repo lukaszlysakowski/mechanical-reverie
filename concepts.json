@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "concepts": [
     {
       "id": "bell-labs",
@@ -756,6 +756,10 @@
         {
           "gen": 176,
           "why": "MARCK's physical-digital installation: the human body held ON a glowing screen embedded in architecture. The 'rgbshift' debut joins 'console' (the screen-wall) and the JODI 'sourcecode' terminal — the screen as an object in real space, the network made physical."
+        },
+        {
+          "gen": 179,
+          "why": "A wall of 30 LCD panels as a single sculptural screen-object at Art Basel — physical/digital screen-installation, alongside console (screen-wall), sourcecode (terminal) and rgbshift (figure-behind-glass)."
         }
       ]
     },
@@ -1127,6 +1131,10 @@
         {
           "gen": 170,
           "why": "JODI (Heemskerk & Paesmans), GoodTimes — the engine's FIRST glitch form: a green-phosphor terminal torn by horizontal row-displacement and scanline interference, monospace code corrupted into a surface. \"Something has broken\" — the founding case, the error made visible and claimed as the image (view-source net.art, 1999)."
+        },
+        {
+          "gen": 179,
+          "why": "An Extensively Documented Event — Van der Auwera strips the polarizing film from an LCD wall to CORRUPT a documented video signal into illegibility; the engine's 'polarizer' shreds the image with diagonal bright/black tears. Deliberate signal-corruption — the broken machine; 2nd member after JODI's source-glitch."
         }
       ]
     }
