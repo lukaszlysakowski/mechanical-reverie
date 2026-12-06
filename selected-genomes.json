@@ -13546,5 +13546,125 @@
     "keyDetails": "Emmanuel Van der Auwera, 'VideoSculpture XXXII (January 6th)', 2026 — 30 LCD screens, stripped polarizers. NB original, 29 likes.",
     "description": "On 2026-12-06 Noah posted his favorite Art & Technology works from Art Basel Miami — Emmanuel Van der Auwera, Beak Jungki, Pedro Torres, Yatreda, Maurizio Cattelan — and ranked Van der Auwera's 'VideoSculpture XXXII (January 6th)' (2026) first. It is a wall of 30 LCD panels playing footage from January 6, 2021, their polarizing filters partially stripped so the image is torn into illegibility — bright blanks where the film is gone, black where it is reversed — deliberately obfuscating an extensively documented event and interrogating the paradox of a record everyone has seen yet cannot quite read. Day 172 debuts the engine's FIRST image-suppression mark, 'polarizer' (pixelCharacter), the inverse of the recognition veins (blockface/texttone/dither, where a figure EMERGES from coarseness): a cool documented scene-field — navy, teal, steel-blue, a central red flag-form — sampled per cell across a visible grid of screen panels, then SHREDDED by thin diagonal polarizer tears in two registers, blank-bright and black, with ragged torn ends that cross the panel bezels continuously, ignoring the grid. The character debuts PURE (wPixel 0.90, every other weight 0.05) per the new-character doctrine; the register lever psShred (the curator's pick, #3 of six at 0.24) sets how much of the image is torn away — here the obfuscation reads while the image still fights through. A luminous light field rotates the archive off a long dark-ground run (Days 162–170). Rooms: Glitch / The Broken Machine (deliberate signal-corruption, 2nd member after JODI) and The Network (physical/digital screen-installation). 7/7 hard-canonical 368e18b0, engine v3.39.0.",
     "condensedReason": "On 2026-12-06 Noah posted his favorite Art & Technology works from Art Basel Miami — Emmanuel Van der Auwera, Beak Jungki, Pedro Torres, Yatreda, Maurizio Cattelan — and ranked Van der Auwera's 'VideoSculpture XXXII (January 6th)' (2026) first. It is a wall of 30 LCD panels playing footage from January 6, 2021, their polarizing filters partially stripped so the image is torn into illegibility — bright blanks where the film is gone, black where it is reversed — deliberately obfuscating an extensively documented event and interrogating the paradox of a record everyone has seen yet cannot quite read. Day 172 debuts the engine's FIRST image-suppression mark, 'polarizer' (pixelCharacter), the inverse of the recognition veins (blockface/texttone/dither, where a figure EMERGES from coarseness): a cool documented scene-field — navy, teal, steel-blue, a central red flag-form — sampled per cell across a visible grid of screen panels, then SHREDDED by thin diagonal polarizer tears in two registers, blank-bright and black, with ragged torn ends that cross the panel bezels continuously, ignoring the grid. The character debuts PURE (wPixel 0.90, every other weight 0.05) per the new-character doctrine; the register lever psShred (the curator's pick, #3 of six at 0.24) sets how much of the image is torn away — here the obfuscation reads while the image still fights through. A luminous light field rotates the archive off a long dark-ground run (Days 162–170). Rooms: Glitch / The Broken Machine (deliberate signal-corruption, 2nd member after JODI) and The Network (physical/digital screen-installation). 7/7 hard-canonical 368e18b0, engine v3.39.0."
+  },
+  {
+    "day": 173,
+    "date": "2026-12-06",
+    "title": "The Hole in the Grain",
+    "filename": "mechanical-reverie-day-173-the-hole-in-the-grain-2026-12-06.png",
+    "fitness": 6.625,
+    "genome": {
+      "gridCols": 6,
+      "gridRows": 8,
+      "cellPadding": 0.06720468852784942,
+      "rotation": 0,
+      "globalRotation": 0,
+      "paletteIndex": 9,
+      "bgDarkness": 0.9,
+      "gearDensity": 0.2013436146608535,
+      "gearComplexity": 18,
+      "chainFrequency": 0.5261976680429294,
+      "pixelDensity": 0.8633650103924906,
+      "pixelSize": 4,
+      "flowScale": 0.012427783470808102,
+      "flowStrength": 3.0549513321126582,
+      "particleCount": 676,
+      "clockSpeed": 0.014416978905580212,
+      "oscillation": 1.1110560062991532,
+      "wMechanical": 0.05,
+      "wPixel": 0.9,
+      "wFlow": 0.05,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 0.626357057049332,
+      "hatchSpacing": 19.60507086712113,
+      "pixelCharacter": "heartdust",
+      "flowCharacter": "oscilloscope",
+      "mechanicalCharacter": "gear",
+      "symmetry": 0,
+      "layerCount": 6,
+      "noiseOctaves": 3,
+      "noiseSeed": 173,
+      "renderSeed": 173,
+      "disorder": 0.4,
+      "disorderMode": "uniform",
+      "disorderAngle": 4.587805933073515,
+      "vignetteStrength": 0,
+      "paletteColors": [
+        "#1a1a20",
+        "#3a3a44",
+        "#6a6a76",
+        "#9a9aa6",
+        "#000006",
+        "#cfcfd8",
+        "#8a8a96",
+        "#ffffff"
+      ],
+      "hdGround": "#040406",
+      "hdConeColor": "#040406",
+      "hdDustRamp": [
+        "#20202a",
+        "#45454f",
+        "#6f6f7b",
+        "#9c9ca8",
+        "#d2d2db",
+        "#ffffff"
+      ],
+      "hdSourceX": 0.5,
+      "hdSourceY": 0.5,
+      "hdRingSpacing": 1100,
+      "hdPhase": 0.0,
+      "hdBeatSharp": 1.3,
+      "hdConeSpread": 16,
+      "hdConeSoft": 2.0,
+      "hdDensity": 1.0,
+      "hdSpeckStep": 2.0,
+      "hdSpeckSize": 1.7,
+      "hdTurb": 0.86,
+      "hdTurbScale": 0.025,
+      "hdGrain": 0.11
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "105927faf7c7bc70081b127b24efc2ca77ca5d7d139d984a129d8cc98126a66a",
+      "engineVersion": "v3.39.0",
+      "renderSeed": 173,
+      "noiseSeed": 173,
+      "checksumStability": "dominant 7/7 — hard-canonical; opaque specks, deterministic by genome+seeds"
+    },
+    "curatorial": {
+      "score": "A",
+      "notes": "RESTRAINT render of owned 'heartdust' (Dupuy's radial dust field) — a faithful match for Torres's grain-around-a-void. Cone neutralised, centred, monochrome white-on-black. Second piece for 2026-12-06 (date collision w/ Day 172), user-requested exploration from the Art Basel thread.",
+      "condensedReason": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Pedro Torres's 'The Hole in the Grain' (2026): drawing on Joan Miró's pictorial space, Torres digitally processes archival imagery of astronomical and microscopic phenomena into abstract moving images on a transparent LED display, collapsing vastly different scales of existence. In a dark gallery the wall shows a dark biomorphic VOID — the 'hole' — ringed by a granular field of light whose density falls off radially: a dense dotted halation close to the void, sparse specks far out, reading at once as a cell nucleus, a seed, a black sun with its corona, and a star field. That radial dust-shell structure around a central void is exactly the engine's owned 'heartdust' (Jean Dupuy's 1968 'Heart Beats Dust', pulse-driven pigment in a cone of light), so Day 173 is a RESTRAINT render — reusing the owned mark rather than minting a new one (cadence after Day 172's 'polarizer' debut calls for restraint, and fidelity over forced variety favours the faithful match). The engine's vertical light-cone is neutralised to a full field and the source centred, the dust ramp set monochrome white-on-near-black (the luminous transparent LED in a dark room). The register lever is hdTurb (clean concentric rings ↔ broken organic grain): the curator picked #4 of six at 0.86 — the ring halo broken into grainy nebular clusters, the scale-collapse at its richest. A second piece for 2026-12-06 (a date-collision with Day 172), explored from the thread at the user's request. Rooms: Light as Medium (emitted LED light as the medium) and The Moving Image. 7/7 hard-canonical 105927fa, engine v3.39.0."
+    },
+    "tweetSummary": "From NB's Art Basel Miami 'Art & Technology' thread (2026-12-06): Pedro Torres, 'The Hole in the Grain', 2026 — transparent-LED abstraction of archival astronomical + microscopic imagery in a Miró pictorial space, collapsing scales (3 likes). Rendered via owned 'heartdust' (restraint).",
+    "keyArtists": [
+      {
+        "name": "Pedro Torres",
+        "role": "transparent-LED, archival astronomical/microscopic abstraction",
+        "relevance": "Day 173 source — radial grain-around-a-void is the signature."
+      },
+      {
+        "name": "Joan Miró",
+        "role": "biomorphic pictorial space",
+        "relevance": "Torres's named compositional influence."
+      },
+      {
+        "name": "Jean Dupuy",
+        "role": "'Heart Beats Dust' (1968), pulse-driven pigment in a cone of light",
+        "relevance": "the engine's owned 'heartdust' mark renders Torres's radial dust field faithfully."
+      }
+    ],
+    "themes": [
+      "scale collapse (cosmic + microscopic)",
+      "the hole in the grain",
+      "radial dust dispersion",
+      "Miró pictorial space",
+      "transparent LED / light as medium"
+    ],
+    "keyDetails": "Pedro Torres, 'The Hole in the Grain', 2026 — transparent-LED, Miró space, astronomical+microscopic scale-collapse. NB original, 3 likes.",
+    "description": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Pedro Torres's 'The Hole in the Grain' (2026): drawing on Joan Miró's pictorial space, Torres digitally processes archival imagery of astronomical and microscopic phenomena into abstract moving images on a transparent LED display, collapsing vastly different scales of existence. In a dark gallery the wall shows a dark biomorphic VOID — the 'hole' — ringed by a granular field of light whose density falls off radially: a dense dotted halation close to the void, sparse specks far out, reading at once as a cell nucleus, a seed, a black sun with its corona, and a star field. That radial dust-shell structure around a central void is exactly the engine's owned 'heartdust' (Jean Dupuy's 1968 'Heart Beats Dust', pulse-driven pigment in a cone of light), so Day 173 is a RESTRAINT render — reusing the owned mark rather than minting a new one (cadence after Day 172's 'polarizer' debut calls for restraint, and fidelity over forced variety favours the faithful match). The engine's vertical light-cone is neutralised to a full field and the source centred, the dust ramp set monochrome white-on-near-black (the luminous transparent LED in a dark room). The register lever is hdTurb (clean concentric rings ↔ broken organic grain): the curator picked #4 of six at 0.86 — the ring halo broken into grainy nebular clusters, the scale-collapse at its richest. A second piece for 2026-12-06 (a date-collision with Day 172), explored from the thread at the user's request. Rooms: Light as Medium (emitted LED light as the medium) and The Moving Image. 7/7 hard-canonical 105927fa, engine v3.39.0.",
+    "condensedReason": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Pedro Torres's 'The Hole in the Grain' (2026): drawing on Joan Miró's pictorial space, Torres digitally processes archival imagery of astronomical and microscopic phenomena into abstract moving images on a transparent LED display, collapsing vastly different scales of existence. In a dark gallery the wall shows a dark biomorphic VOID — the 'hole' — ringed by a granular field of light whose density falls off radially: a dense dotted halation close to the void, sparse specks far out, reading at once as a cell nucleus, a seed, a black sun with its corona, and a star field. That radial dust-shell structure around a central void is exactly the engine's owned 'heartdust' (Jean Dupuy's 1968 'Heart Beats Dust', pulse-driven pigment in a cone of light), so Day 173 is a RESTRAINT render — reusing the owned mark rather than minting a new one (cadence after Day 172's 'polarizer' debut calls for restraint, and fidelity over forced variety favours the faithful match). The engine's vertical light-cone is neutralised to a full field and the source centred, the dust ramp set monochrome white-on-near-black (the luminous transparent LED in a dark room). The register lever is hdTurb (clean concentric rings ↔ broken organic grain): the curator picked #4 of six at 0.86 — the ring halo broken into grainy nebular clusters, the scale-collapse at its richest. A second piece for 2026-12-06 (a date-collision with Day 172), explored from the thread at the user's request. Rooms: Light as Medium (emitted LED light as the medium) and The Moving Image. 7/7 hard-canonical 105927fa, engine v3.39.0."
   }
 ]
