@@ -13753,5 +13753,96 @@
     "keyDetails": "Beak Jungki, 'Docking Stations No. 1 & No. 2', 2011–ongoing — landscape-pigment prints in oxygen-depleted chambers. NB original, 5 likes.",
     "description": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Beak Jungki's (백정기) 'Docking Stations No. 1 & No. 2' (2011–ongoing): the Korean artist extracts pigments from the very landscapes he photographs, prints with them, then seals the prints inside oxygen-depleted chambers — steel-pipe scaffolds, nitrogen cylinders, filtration columns — engineered to SLOW the fading of the image, so the apparatus itself becomes an expression of humanity's impermanence. Day 174 translates not the plumbing but the pigment: the landscape redrawn as flowing filaments of its own extracted earth, a single ochre tone across a dim warm ground, denser and brighter at one pole and thinning toward the other where the engine's disorder dial — set to LINEAR mode as a fading axis — lets the image dissolve. The disorder dial is Beak's chamber in reverse: where he slows the fade, the dial performs it. A RESTRAINT render of the owned 'vortex' flow-field, no new character (cadence after Day 172's 'polarizer' debut and Day 173's heartdust reuse; fidelity over forced variety). The curator chose this reading (D) over a softer luminous-glow 'wash' pair, for the way the filaments carry both the materiality (the place drawn in its own earth) and the impermanence (the thinning toward loss). A third piece for 2026-12-06 (a date-collision with Days 172 & 173), explored from the thread at the user's request. Rooms: Order & Disorder (the disorder dial as subject — order collapsing to scatter) and The Swarm (760 filament-gestures as a field, dense at one pole, thinning to the other). 7/7 hard-canonical 564fe9de, engine v3.39.0.",
     "condensedReason": "On 2026-12-06, in his Art Basel Miami 'Art & Technology' thread, Noah included Beak Jungki's (백정기) 'Docking Stations No. 1 & No. 2' (2011–ongoing): the Korean artist extracts pigments from the very landscapes he photographs, prints with them, then seals the prints inside oxygen-depleted chambers — steel-pipe scaffolds, nitrogen cylinders, filtration columns — engineered to SLOW the fading of the image, so the apparatus itself becomes an expression of humanity's impermanence. Day 174 translates not the plumbing but the pigment: the landscape redrawn as flowing filaments of its own extracted earth, a single ochre tone across a dim warm ground, denser and brighter at one pole and thinning toward the other where the engine's disorder dial — set to LINEAR mode as a fading axis — lets the image dissolve. The disorder dial is Beak's chamber in reverse: where he slows the fade, the dial performs it. A RESTRAINT render of the owned 'vortex' flow-field, no new character (cadence after Day 172's 'polarizer' debut and Day 173's heartdust reuse; fidelity over forced variety). The curator chose this reading (D) over a softer luminous-glow 'wash' pair, for the way the filaments carry both the materiality (the place drawn in its own earth) and the impermanence (the thinning toward loss). A third piece for 2026-12-06 (a date-collision with Days 172 & 173), explored from the thread at the user's request. Rooms: Order & Disorder (the disorder dial as subject — order collapsing to scatter) and The Swarm (760 filament-gestures as a field, dense at one pole, thinning to the other). 7/7 hard-canonical 564fe9de, engine v3.39.0."
+  },
+  {
+    "day": 175,
+    "date": "2026-12-07",
+    "title": "Missing the Line",
+    "filename": "mechanical-reverie-day-175-missing-the-line-2026-12-07.png",
+    "fitness": 6.625,
+    "genome": {
+      "gridCols": 9,
+      "gridRows": 7,
+      "cellPadding": 0.07079171370697174,
+      "rotation": 1.8926562126873527,
+      "globalRotation": 0,
+      "paletteIndex": 9,
+      "bgDarkness": 0.1,
+      "gearDensity": 0.5,
+      "gearComplexity": 21,
+      "chainFrequency": 0.2910193403500095,
+      "pixelDensity": 0.8448837671164978,
+      "pixelSize": 2,
+      "flowScale": 0.0036935020945494277,
+      "flowStrength": 1.444310629198996,
+      "particleCount": 547,
+      "clockSpeed": 0.0073581498490355255,
+      "oscillation": 2.5350558647310946,
+      "wMechanical": 0.9,
+      "wPixel": 0.05,
+      "wFlow": 0.05,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 0.34753123327982705,
+      "hatchSpacing": 14.780468555211003,
+      "pixelCharacter": "data",
+      "flowCharacter": "vortex",
+      "mechanicalCharacter": "livingcolor",
+      "symmetry": 0.2,
+      "layerCount": 6,
+      "noiseOctaves": 4,
+      "noiseSeed": 1985,
+      "renderSeed": 1985,
+      "disorder": 0.1,
+      "disorderMode": "uniform",
+      "disorderAngle": 1.2167517079234922,
+      "vignetteStrength": 0,
+      "stereo": false,
+      "lcMiss": 0.55,
+      "lcDensity": 0.5,
+      "lcBackdrop": 1,
+      "lcSpeckle": 0.6,
+      "lcLoose": 0.9,
+      "lcLine": 2.1,
+      "paletteColors": [
+        "#ee6a1c",
+        "#c92a1f",
+        "#2f8240",
+        "#2760ad",
+        "#dc9a26",
+        "#17130f",
+        "#e8979b",
+        "#efeae1"
+      ]
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "02ca3047535966c60420e8b2e007d6cbc2532919d9410090c03b2e198e2fafd8",
+      "engineVersion": "v3.40.0",
+      "renderSeed": 1985,
+      "noiseSeed": 1985
+    },
+    "curatorial": {
+      "score": "A",
+      "notes": "NEW CHARACTER 'livingcolor' (pure debut). User pick #3 (loose 0.9, colour ground): very fluid and loose.",
+      "condensedReason": "On 2026-12-07 Noah posted Harold Cohen's 2001 question, what does it mean to use a public medium without a public, over BBC footage from 1987 of AARON's drawings, with a photograph of Cohen watching the painting machine. In that work a program plans closed forms, never runs a line through whatever stands in front, and colour goes in loosely enough to miss the outline. The engine had no such mark, so it learned one: 'livingcolor'. Stems, masses, leaf fans and balls are planned back to front, washed in mottled dye colour on paper, then outlined with true hidden-line removal. Looseness is set high (0.9), so the standing assemblies come apart into a fluid field where a figure is only half suggested: Cohen's program translated, not his picture traced. His rule is this project's anchor, change the program and not the drawing."
+    },
+    "tweetSummary": "Harold Cohen in 2001: \"There is less chance of someone stumbling across one of fifty million web-sites than there is of someone walking into a commercial art gallery by mistake... What does it mean to use a public medium without a public?\"",
+    "keyArtists": [
+      {
+        "name": "Harold Cohen",
+        "role": "Creator of AARON",
+        "relevance": "Source; the project's anchor"
+      }
+    ],
+    "themes": [
+      "AARON: line then colour",
+      "colour that misses the line",
+      "hidden-line occlusion"
+    ],
+    "keyDetails": "Harold Cohen / AARON, 1985–87 line-and-colour work + Cohen's 2001 quote. NB original with BBC footage, 18 likes.",
+    "description": "On 2026-12-07 Noah posted Harold Cohen's 2001 question, what does it mean to use a public medium without a public, over BBC footage from 1987 of AARON's drawings, with a photograph of Cohen watching the painting machine. In that work a program plans closed forms, never runs a line through whatever stands in front, and colour goes in loosely enough to miss the outline. The engine had no such mark, so it learned one: 'livingcolor'. Stems, masses, leaf fans and balls are planned back to front, washed in mottled dye colour on paper, then outlined with true hidden-line removal. Looseness is set high (0.9), so the standing assemblies come apart into a fluid field where a figure is only half suggested: Cohen's program translated, not his picture traced. His rule is this project's anchor, change the program and not the drawing.",
+    "condensedReason": "On 2026-12-07 Noah posted Harold Cohen's 2001 question, what does it mean to use a public medium without a public, over BBC footage from 1987 of AARON's drawings, with a photograph of Cohen watching the painting machine. In that work a program plans closed forms, never runs a line through whatever stands in front, and colour goes in loosely enough to miss the outline. The engine had no such mark, so it learned one: 'livingcolor'. Stems, masses, leaf fans and balls are planned back to front, washed in mottled dye colour on paper, then outlined with true hidden-line removal. Looseness is set high (0.9), so the standing assemblies come apart into a fluid field where a figure is only half suggested: Cohen's program translated, not his picture traced. His rule is this project's anchor, change the program and not the drawing."
   }
 ]

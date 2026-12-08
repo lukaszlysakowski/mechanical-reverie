@@ -481,7 +481,9 @@ let W = canvas.width, H = canvas.height;
 // distinct from his line-art ('vectors'/'gaussquad'). NOT in MECH_CHARS / not mutation-reachable -> drawMechanical
 // gains one if; every archive checksum unchanged. Deterministic (renderRng + genome, no Math.random); opaque ->
 // hard-canonical.
-const ENGINE_VERSION = 'v3.39.0';
+// v3.40.0 (Day 175 — Harold Cohen / AARON): adds the opt-in 'livingcolor' mechanicalCharacter — outline with
+// hidden-line removal + colour that misses the line. Additive; prior scores unchanged.
+const ENGINE_VERSION = 'v3.40.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -1658,6 +1660,7 @@ function drawMechanical(g, pal, t) {
   if (ch === 'console')  { drawConsole(g, pal, t);      return; }
   if (ch === 'aerosol')  { drawAerosol(g, pal, t);      return; }
   if (ch === 'fingerprint') { drawFingerprint(g, pal, t); return; }
+  if (ch === 'livingcolor') { drawLivingColor(g, pal, t); return; }
   // default: 'gear'
   const count = Math.floor(g.gearDensity * 12) + 2;
   for (let i = 0; i < count; i++) {
@@ -2651,6 +2654,230 @@ function drawConsole(g, pal, t) {
     }
   }
   ctx.globalAlpha = 1;
+}
+
+// LIVINGCOLOR — Harold Cohen's AARON (1985–95; NB 2026-12-07, with the BBC 1987 footage). The signature is a
+// wandering black outline that never crosses what stands in front of it, and colour washed in loosely so it MISSES
+// the line. Forms are planned back-to-front; washes are laid first, then each outline is drawn with true
+// hidden-line removal (so the SVG recorder yields a clean plottable drawing). Stems, masses, leaf fans and balls:
+// no figure is drawn on purpose. Opt-in (not in MECH_CHARS), lays its own ground, ignores pal, opaque fills,
+// renderRng only. Params: lcMiss (how far colour misses the line) · lcDensity · lcBackdrop · lcLine · lcSpeckle · lcLoose.
+function drawLivingColor(g, pal, t) {
+  const miss     = clamp(g.lcMiss ?? 0.5, 0, 1);
+  const density  = clamp(g.lcDensity ?? 0.5, 0, 1);
+  const backdrop = clamp(g.lcBackdrop ?? 1, 0, 1);
+  const lineW    = clamp(g.lcLine ?? 2.1, 0.8, 5);
+  const speckle  = clamp(g.lcSpeckle ?? 0.5, 0, 1);
+  const loose    = clamp(g.lcLoose ?? 0, 0, 1);        // 0 = standing assemblies · 1 = the same parts let go
+  const rnd = (a, b) => a + renderRng() * (b - a);
+  const pick = (arr) => arr[Math.floor(renderRng() * arr.length) % arr.length];
+  const rgb = (n) => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const PAPER = rgb(0xefeae1), INK = rgb(0x17130f), WHITE = rgb(0xffffff);
+  const ORANGE = rgb(0xee6a1c), RED = rgb(0xc92a1f), GREEN = rgb(0x2f8240), BLUE = rgb(0x2760ad),
+        SKY = rgb(0x8db3d4), PINK = rgb(0xe8979b), OCHRE = rgb(0xdc9a26), TEAL = rgb(0x3d918a), VIOLET = rgb(0x4d3b7c);
+  const unit = Math.min(W, H);
+
+  // ── form vocabulary (closed polygons) ──
+  const wander = (pts, amp) => {                       // resample evenly, then let the line meander
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5));
+      for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+    }
+    return out.map(([x, y]) => [
+      x + noise.noise2D(x * 0.035, y * 0.035) * amp,
+      y + noise.noise2D(x * 0.035 + 41, y * 0.035 + 17) * amp]);
+  };
+  const blob = (cx, cy, rx, ry, lump, ang) => {
+    const pts = [], p1 = rnd(0, 6.28), p2 = rnd(0, 6.28), ca = Math.cos(ang), sa = Math.sin(ang);
+    for (let i = 0; i < 30; i++) {
+      const a = i / 30 * Math.PI * 2;
+      const k = 1 + lump * (Math.sin(a * 2 + p1) * 0.6 + Math.sin(a * 3 + p2) * 0.4);
+      const x = Math.cos(a) * rx * k, y = Math.sin(a) * ry * k;
+      pts.push([cx + x * ca - y * sa, cy + x * sa + y * ca]);
+    }
+    return pts;
+  };
+  const stem = (x0, y0, x1, y1, w0, w1, bend) => {     // tapered, bowed limb or trunk
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    const left = [], right = [];
+    for (let i = 0; i <= 12; i++) {
+      const u = i / 12, bow = Math.sin(u * Math.PI) * bend;
+      const x = x0 + dx * u + nx * bow, y = y0 + dy * u + ny * bow;
+      const w = (w0 + (w1 - w0) * u) * (1 + 0.22 * Math.sin(u * Math.PI * 2));
+      left.push([x + nx * w, y + ny * w]); right.push([x - nx * w, y - ny * w]);
+    }
+    return left.concat(right.reverse());
+  };
+  const leaf = (cx, cy, ang, len, wid) => {
+    const ca = Math.cos(ang), sa = Math.sin(ang), top = [], bot = [];
+    for (let i = 0; i <= 8; i++) {
+      const u = i / 8, w = Math.sin(Math.PI * Math.pow(u, 0.8)) * wid;
+      top.push([cx + ca * u * len - sa * w, cy + sa * u * len + ca * w]);
+      if (i > 0 && i < 8) bot.push([cx + ca * u * len + sa * w, cy + sa * u * len - ca * w]);
+    }
+    return top.concat(bot.reverse());
+  };
+
+  // ── plan the composition back-to-front ──
+  const forms = [];
+  const add = (pts, color, amp = 2.4) => forms.push({ pts: wander(pts, amp), color });
+  const horizon = H * rnd(0.66, 0.74);
+
+  const trees = 2 + Math.round(density * 4);
+  for (let i = 0; i < trees; i++) {
+    const x = W * (i + rnd(0.15, 0.85)) / trees, top = H * rnd(0.08, 0.3), lean = rnd(-60, 60);
+    add(stem(x, horizon + rnd(-10, 40), x + lean, top, unit * rnd(0.022, 0.038), unit * 0.012, rnd(-30, 30)),
+        pick([GREEN, BLUE, OCHRE, PINK, VIOLET]));
+    const n = 5 + Math.floor(renderRng() * 4), a0 = rnd(0, 6.28);
+    for (let k = 0; k < n; k++)
+      add(leaf(x + lean, top, a0 + k / n * Math.PI * 2 + rnd(-0.25, 0.25), unit * rnd(0.09, 0.17), unit * rnd(0.018, 0.034)),
+          pick([GREEN, TEAL, SKY, GREEN, OCHRE]), 1.8);
+  }
+
+  const groups = 3 + Math.round(density * 3);
+  for (let i = 0; i < groups; i++) {
+    const first = forms.length;
+    const x = W * (0.07 + 0.86 * (i + rnd(0.2, 0.8)) / groups);
+    const foot = H * rnd(0.82, 0.97), hip = foot - H * rnd(0.22, 0.34), size = unit * rnd(0.85, 1.15);
+    const skin = pick([PINK, OCHRE, SKY, PINK, PAPER]), cloth = pick([RED, BLUE, ORANGE, TEAL, VIOLET, GREEN]);
+    add(stem(x - size * rnd(0.04, 0.12), foot, x - size * 0.02, hip, size * 0.011, size * 0.036, rnd(-18, 18)), skin);
+    add(stem(x + size * rnd(0.04, 0.12), foot - rnd(0, 26), x + size * 0.02, hip, size * 0.011, size * 0.036, rnd(-18, 18)), skin);
+    const lean = rnd(-0.45, 0.45), ty = hip - size * 0.1, tx = x + Math.sin(lean) * size * 0.08;
+    add(blob(tx, ty, size * rnd(0.05, 0.075), size * rnd(0.11, 0.15), 0.16, lean), cloth);
+    const arms = 1 + Math.floor(renderRng() * 2);
+    for (let k = 0; k < arms; k++) {
+      const side = k === 0 ? (renderRng() < 0.5 ? -1 : 1) : (renderRng() < 0.5 ? -1 : 1);
+      const ex = tx + side * size * rnd(0.08, 0.16), ey = ty + size * rnd(-0.08, 0.05);
+      const hx = ex + side * size * rnd(0.0, 0.1), hy = ey - size * rnd(-0.06, 0.15);
+      add(stem(tx, ty - size * 0.07, ex, ey, size * 0.026, size * 0.014, rnd(-10, 10)), skin, 1.8);
+      add(stem(ex, ey, hx, hy, size * 0.016, size * 0.008, rnd(-8, 8)), skin, 1.8);
+      if (renderRng() < 0.45) { const r = size * rnd(0.035, 0.06); add(blob(hx, hy - r, r, r, 0.015, 0), pick([PAPER, ORANGE, BLUE, OCHRE]), 0.9); }
+    }
+    if (renderRng() >= loose) add(blob(tx + Math.sin(lean) * size * 0.1, ty - size * 0.18, size * 0.034, size * 0.044, 0.1, lean), skin, 1.4);
+    if (loose > 0) for (let k = first; k < forms.length; k++) {
+      const pts = forms[k].pts;
+      const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+      const turn = rnd(-2, 2) * loose, ca = Math.cos(turn), sa = Math.sin(turn);
+      const dx = rnd(-110, 110) * loose, dy = rnd(-190, 50) * loose;
+      forms[k].pts = pts.map(([px, py]) => [cx + (px - cx) * ca - (py - cy) * sa + dx, cy + (px - cx) * sa + (py - cy) * ca + dy]);
+    }
+  }
+
+  const balls = 2 + Math.round(density * 3);
+  for (let i = 0; i < balls; i++) {
+    const r = unit * rnd(0.045, 0.095);
+    add(blob(rnd(r, W - r), H - r * rnd(0.7, 1.8), r, r, 0.012, 0), pick([BLUE, RED, OCHRE, ORANGE]), 0.9);
+  }
+
+  // ── colour ──
+  const trace = (pts, ox = 0, oy = 0) => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => i ? ctx.lineTo(x + ox, y + oy) : ctx.moveTo(x + ox, y + oy));
+    ctx.closePath();
+  };
+  const dab = (x, y, rx, ry, color) => {
+    trace(wander(blob(x, y, rx, ry, 0.28, rnd(0, 3.14)), 6)); ctx.fillStyle = css(color); ctx.fill();
+  };
+  const grainIn = (x0, y0, w, h, color, count) => {
+    for (let i = 0; i < count; i++) {
+      ctx.fillStyle = css(mix(color, renderRng() < 0.62 ? WHITE : INK, rnd(0.08, 0.34)));
+      ctx.fillRect(x0 + renderRng() * w, y0 + renderRng() * h, rnd(1, 3.2), rnd(1, 2.4));
+    }
+  };
+
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = css(PAPER); ctx.fillRect(0, 0, W, H);
+  if (backdrop > 0.05) {
+    const sky = [ORANGE, RED, ORANGE, PINK, RED, OCHRE];
+    for (let i = 0; i < 26; i++) {
+      if (renderRng() > backdrop) continue;
+      const col = i % 8, row = Math.floor(i / 8);
+      dab((col + rnd(0.1, 0.9)) * W / 8, horizon * (row + rnd(0.2, 0.9)) / 3.4, W * rnd(0.07, 0.13), H * rnd(0.09, 0.17), pick(sky));
+    }
+    for (let i = 0; i < 10; i++) {
+      if (renderRng() > backdrop) continue;
+      dab((i + rnd(0.2, 0.8)) * W / 10, rnd(horizon + H * 0.1, H * 1.02), W * rnd(0.07, 0.12), H * rnd(0.07, 0.13), pick([GREEN, GREEN, TEAL, OCHRE]));
+    }
+    for (let i = 0; i < Math.round(420 * speckle * backdrop); i++) {
+      const x = renderRng() * W, y = renderRng() * H;
+      const under = y < horizon ? pick([RED, ORANGE, ORANGE, PINK, OCHRE]) : pick([GREEN, GREEN, TEAL]);
+      dab(x, y, rnd(5, 20), rnd(4, 14), mix(under, renderRng() < 0.5 ? WHITE : INK, rnd(0.02, 0.14)));
+    }
+    grainIn(0, 0, W, H, PINK, Math.round(5200 * speckle * backdrop));
+  }
+
+  for (const f of forms) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of f.pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    f.box = [x0, y0, x1, y1];
+    const n = f.pts.length;
+    let area = 0;
+    for (let i = 0; i < n; i++) { const a = f.pts[i], b = f.pts[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
+    const out = area > 0 ? 1 : -1;
+    const rim = f.pts.map((p, i) => {
+      const a = f.pts[(i + n - 2) % n], b = f.pts[(i + 2) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [p[0] + (b[1] - a[1]) / L * 5 * out, p[1] - (b[0] - a[0]) / L * 5 * out];
+    });
+    trace(rim); ctx.fillStyle = css(PAPER); ctx.fill();
+    trace(f.pts); ctx.fill();                                   // the form hides what stands behind it
+    const a = rnd(0, Math.PI * 2), d = miss * Math.min(14, 3 + Math.min(x1 - x0, y1 - y0) * 0.22);
+    const wash = wander(f.pts, 2 + miss * 7);
+    trace(wash, Math.cos(a) * d, Math.sin(a) * d); ctx.fillStyle = css(f.color); ctx.fill();
+    ctx.save(); trace(wash, Math.cos(a) * d, Math.sin(a) * d); ctx.clip();
+    const mottles = Math.round((x1 - x0) * (y1 - y0) * 0.004 * speckle);
+    for (let k = 0; k < mottles; k++)
+      dab(rnd(x0, x1), rnd(y0, y1), rnd(3, 11), rnd(2, 8), mix(f.color, renderRng() < 0.55 ? WHITE : INK, rnd(0.05, 0.22)));
+    const patches = Math.floor(rnd(0, 3.4));
+    for (let k = 0; k < patches; k++)
+      dab(rnd(x0, x1), rnd(y0, y1), (x1 - x0) * rnd(0.16, 0.4), (y1 - y0) * rnd(0.1, 0.3),
+          renderRng() < 0.5 ? mix(f.color, WHITE, rnd(0.25, 0.5)) : pick([RED, ORANGE, BLUE, GREEN, OCHRE, VIOLET]));
+    grainIn(x0 - d, y0 - d, x1 - x0 + 2 * d, y1 - y0 + 2 * d, f.color, Math.round((x1 - x0) * (y1 - y0) * 0.012 * speckle));
+    ctx.restore();
+  }
+
+  // ── line, with hidden-line removal ──
+  const hidden = (x, y, from) => {
+    for (let j = from; j < forms.length; j++) {
+      const f = forms[j], [x0, y0, x1, y1] = f.box;
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      let inside = false;
+      for (let i = 0, k = f.pts.length - 1; i < f.pts.length; k = i++) {
+        const [ax, ay] = f.pts[i], [bx, by] = f.pts[k];
+        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+      }
+      if (inside) return true;
+    }
+    return false;
+  };
+  ctx.strokeStyle = css(INK); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  forms.forEach((f, idx) => {
+    const n = f.pts.length;
+    ctx.lineWidth = lineW * rnd(0.82, 1.2);
+    ctx.beginPath();
+    let down = false;
+    for (let i = 0; i < n; i++) {
+      const a = f.pts[i], b = f.pts[(i + 1) % n];
+      if (hidden((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, idx + 1)) { down = false; continue; }
+      if (!down) { ctx.moveTo(a[0], a[1]); down = true; }
+      ctx.lineTo(b[0], b[1]);
+    }
+    ctx.stroke();
+    if (renderRng() < 0.4) {                                    // the short broken second line along one flank
+      const start = Math.floor(renderRng() * n), len = Math.floor(n * rnd(0.15, 0.32));
+      ctx.lineWidth = lineW * 1.25;
+      ctx.beginPath();
+      for (let k = 0; k < len; k += 5) {
+        const a = f.pts[(start + k) % n], b = f.pts[(start + k + 2) % n];
+        if (hidden(a[0] + 4, a[1] + 3, idx + 1)) continue;
+        ctx.moveTo(a[0] + 4, a[1] + 3); ctx.lineTo(b[0] + 4, b[1] + 3);
+      }
+      ctx.stroke();
+    }
+  });
 }
 
 // ── Plotter SVG export (additive; does NOT touch render() → canonical checksums unchanged) ──

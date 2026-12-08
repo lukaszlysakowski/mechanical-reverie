@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "concepts": [
     {
       "id": "bell-labs",
@@ -944,6 +944,10 @@
         {
           "gen": 147,
           "why": "Mezei's claim about machine creativity: the computer 'will not usurp the creativity or originality of the artist, but give him another tool.' The augmentation answer to the room's question — the machine as collaborator, not author."
+        },
+        {
+          "gen": 182,
+          "why": "Cohen's AARON, the program that decides what stands in front and where the line stops"
         }
       ]
     },
@@ -1097,6 +1101,10 @@
         {
           "gen": 177,
           "why": "Leo Villareal writes SOFTWARE to sequence his LEDs — the artist is the programmer, the program drives the glow. The brightness field here is that light-score: the canonical-seeds / The Program doctrine made literal in light. 'I write programs. Programs make drawings' — in Villareal's case, make light."
+        },
+        {
+          "gen": 182,
+          "why": "AARON itself: a program that plans, occludes and colours; the engine learns its ancestor's grammar"
         }
       ]
     },

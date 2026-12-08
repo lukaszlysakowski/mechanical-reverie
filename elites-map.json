@@ -21,7 +21,7 @@
     ]
   },
   "challengeMargin": 0.05,
-  "updated": "2026-12-06T21:17:55Z",
+  "updated": "2026-12-08T05:38:19Z",
   "cells": {
     "mathematical|gear|light": {
       "fitness": 6.775,
@@ -3680,25 +3680,138 @@
         "date": null
       },
       "since": "2026-12-01T05:21:56Z"
+    },
+    "vortex|gear|dark": {
+      "fitness": 6.825,
+      "genome": {
+        "gridCols": 6,
+        "gridRows": 8,
+        "cellPadding": 0.07954267402159644,
+        "rotation": 0,
+        "globalRotation": 0,
+        "paletteIndex": 9,
+        "bgDarkness": 0.82,
+        "gearDensity": 0.5794383101750741,
+        "gearComplexity": 20,
+        "chainFrequency": 0.3463294268926922,
+        "pixelDensity": 0.46803807005724296,
+        "pixelSize": 4,
+        "flowScale": 0.013,
+        "flowStrength": 2.2,
+        "particleCount": 760,
+        "clockSpeed": 0.008510132277171394,
+        "oscillation": 1.1951953049264572,
+        "wMechanical": 0.05,
+        "wPixel": 0.05,
+        "wFlow": 0.9,
+        "wGeometric": 0.05,
+        "wOrganic": 0.05,
+        "wHatch": 0.05,
+        "hatchAngle": 1.4151882679439787,
+        "hatchSpacing": 14.75744247734487,
+        "pixelCharacter": null,
+        "flowCharacter": "vortex",
+        "mechanicalCharacter": "gear",
+        "symmetry": 0,
+        "layerCount": 6,
+        "noiseOctaves": 4,
+        "noiseSeed": 174,
+        "renderSeed": 174,
+        "disorder": 0.72,
+        "disorderMode": "linear",
+        "disorderAngle": 0.35,
+        "vignetteStrength": 0,
+        "paletteColors": [
+          "#3a1e06",
+          "#6e3a0c",
+          "#a85f16",
+          "#d98a24",
+          "#f0b445",
+          "#140a02",
+          "#c4761c",
+          "#ffd47a"
+        ]
+      },
+      "provenance": {
+        "type": "archive-winner",
+        "gen": 181,
+        "day": 174,
+        "date": "2026-12-06",
+        "title": "Against the Fading",
+        "filename": "mechanical-reverie-day-174-against-the-fading-2026-12-06.png"
+      },
+      "since": "2026-12-08T05:38:19Z"
+    },
+    "vortex|livingcolor|light": {
+      "fitness": 6.625,
+      "genome": {
+        "gridCols": 9,
+        "gridRows": 7,
+        "cellPadding": 0.07079171370697174,
+        "rotation": 1.8926562126873527,
+        "globalRotation": 0,
+        "paletteIndex": 9,
+        "bgDarkness": 0.1,
+        "gearDensity": 0.5,
+        "gearComplexity": 21,
+        "chainFrequency": 0.2910193403500095,
+        "pixelDensity": 0.8448837671164978,
+        "pixelSize": 2,
+        "flowScale": 0.0036935020945494277,
+        "flowStrength": 1.444310629198996,
+        "particleCount": 547,
+        "clockSpeed": 0.0073581498490355255,
+        "oscillation": 2.5350558647310946,
+        "wMechanical": 0.9,
+        "wPixel": 0.05,
+        "wFlow": 0.05,
+        "wGeometric": 0.05,
+        "wOrganic": 0.05,
+        "wHatch": 0.05,
+        "hatchAngle": 0.34753123327982705,
+        "hatchSpacing": 14.780468555211003,
+        "pixelCharacter": "data",
+        "flowCharacter": "vortex",
+        "mechanicalCharacter": "livingcolor",
+        "symmetry": 0.2,
+        "layerCount": 6,
+        "noiseOctaves": 4,
+        "noiseSeed": 1985,
+        "renderSeed": 1985,
+        "disorder": 0.1,
+        "disorderMode": "uniform",
+        "disorderAngle": 1.2167517079234922,
+        "vignetteStrength": 0,
+        "stereo": false,
+        "lcMiss": 0.55,
+        "lcDensity": 0.5,
+        "lcBackdrop": 1,
+        "lcSpeckle": 0.6,
+        "lcLoose": 0.9,
+        "lcLine": 2.1,
+        "paletteColors": [
+          "#ee6a1c",
+          "#c92a1f",
+          "#2f8240",
+          "#2760ad",
+          "#dc9a26",
+          "#17130f",
+          "#e8979b",
+          "#efeae1"
+        ]
+      },
+      "provenance": {
+        "type": "archive-winner",
+        "gen": 182,
+        "day": 175,
+        "date": "2026-12-07",
+        "title": "Missing the Line",
+        "filename": "mechanical-reverie-day-175-missing-the-line-2026-12-07.png"
+      },
+      "since": "2026-12-08T05:38:19Z"
     }
   },
   "challengeLog": [
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "biological|led|dark",
-      "challengerFitness": 5.8267,
-      "incumbentFitness": 6.76,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
-    {
-      "ts": "2026-09-09T19:02:53Z",
-      "cell": "biological|gear|light",
-      "challengerFitness": 5.6159,
-      "incumbentFitness": 6.861,
-      "result": "held",
-      "source": "Day 109 candidates"
-    },
     {
       "ts": "2026-09-09T19:02:53Z",
       "cell": "biological|circuit|light",
@@ -6082,6 +6195,22 @@
       "incumbentFitness": 6.52,
       "result": "dethroned",
       "source": "Day 170 Villareal led restraint"
+    },
+    {
+      "ts": "2026-12-08T05:38:19Z",
+      "cell": "vortex|gear|dark",
+      "challengerFitness": 6.825,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "seed gen 181"
+    },
+    {
+      "ts": "2026-12-08T05:38:19Z",
+      "cell": "vortex|livingcolor|light",
+      "challengerFitness": 6.625,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "seed gen 182"
     }
   ],
   "frontierState": {
@@ -6147,7 +6276,8 @@
       "bandwalk",
       "console",
       "aerosol",
-      "fingerprint"
+      "fingerprint",
+      "livingcolor"
     ]
   },
   "legacyNote": "Coordinates from earlier engine versions that the current engine cannot produce ('data' flow renders no flow layer; 'armature' mech falls back to gear). Real archived pieces occupy these cells, so they are preserved and displayed, but they are excluded from the frontier and from coverage."
