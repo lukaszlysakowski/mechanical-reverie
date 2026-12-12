@@ -1042,13 +1042,15 @@ function advanceAnimation() {
     img.classList.toggle('visible', parseInt(img.dataset.index) === animIndex);
   });
 
-  document.getElementById('anim-title').textContent = titleFromFilename(genome.filename);
-  document.getElementById('anim-date').textContent = `${formatDate(genome.date)} — Score ${genome.score}/10`;
+  document.getElementById('anim-title').textContent = titleFromFilename(genome.filename, genome);
+  const dayText = genome.frontier ? 'Frontier' : (genome.day != null ? `Day ${genome.day}` : '');
+  document.getElementById('anim-date').textContent = formatDate(genome.date) + (dayText ? ` · ${dayText}` : '');
 
-  let genText = `Generation ${animIndex + 1}`;
-  if (genome.parentIndex !== null && genome.parentIndex !== undefined) {
-    const parent = genomes[genome.parentIndex];
-    if (parent) genText += ` · child of ${titleFromFilename(parent.filename)}`;
+  // _gen = true archive gen (sort-proof); _parentDisplay = parent's position in the sorted array
+  let genText = `Gen ${genome._gen}`;
+  if (genome._parentDisplay !== null && genome._parentDisplay !== undefined) {
+    const parent = genomes[genome._parentDisplay];
+    if (parent) genText += ` · child of ${titleFromFilename(parent.filename, parent)}`;
   }
   document.getElementById('anim-gen').textContent = genText;
 
