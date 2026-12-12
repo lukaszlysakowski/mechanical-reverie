@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-11",
   "concepts": [
     {
       "id": "bell-labs",
@@ -82,6 +82,10 @@
         {
           "gen": 166,
           "why": "Harmon's \"The Recognition of Faces\" (1973) was Bell Labs work; the computational source Dali colourised into Lincoln in Dalivision. Harmon sits beside Knowlton and the Bell Labs text/image lineage."
+        },
+        {
+          "gen": 183,
+          "why": "A. Michael Noll (Bell Labs, 1964) stereographic random-line art in his own words."
         }
       ]
     },
@@ -463,6 +467,10 @@
         {
           "gen": 167,
           "why": "A NEW facet of Noll (the room's hidden ancestor): not his line-art (vectors/gaussquad) but the flat SCREEN itself — his 1965 Bell Labs picturephone + master-console designs for Kubrick's 2001, rendered as the new \"console\" screen-wall."
+        },
+        {
+          "gen": 183,
+          "why": "Noll's own 1964 '50 random lines in three dimensions' as the side-by-side stereo pair he published — the engine's first stereoPair render; the form Dali used."
         }
       ]
     },

@@ -13844,5 +13844,103 @@
     "keyDetails": "Harold Cohen / AARON, 1985–87 line-and-colour work + Cohen's 2001 quote. NB original with BBC footage, 18 likes.",
     "description": "On 2026-12-07 Noah posted Harold Cohen's 2001 question, what does it mean to use a public medium without a public, over BBC footage from 1987 of AARON's drawings, with a photograph of Cohen watching the painting machine. In that work a program plans closed forms, never runs a line through whatever stands in front, and colour goes in loosely enough to miss the outline. The engine had no such mark, so it learned one: 'livingcolor'. Stems, masses, leaf fans and balls are planned back to front, washed in mottled dye colour on paper, then outlined with true hidden-line removal. Looseness is set high (0.9), so the standing assemblies come apart into a fluid field where a figure is only half suggested: Cohen's program translated, not his picture traced. His rule is this project's anchor, change the program and not the drawing.",
     "condensedReason": "On 2026-12-07 Noah posted Harold Cohen's 2001 question, what does it mean to use a public medium without a public, over BBC footage from 1987 of AARON's drawings, with a photograph of Cohen watching the painting machine. In that work a program plans closed forms, never runs a line through whatever stands in front, and colour goes in loosely enough to miss the outline. The engine had no such mark, so it learned one: 'livingcolor'. Stems, masses, leaf fans and balls are planned back to front, washed in mottled dye colour on paper, then outlined with true hidden-line removal. Looseness is set high (0.9), so the standing assemblies come apart into a fluid field where a figure is only half suggested: Cohen's program translated, not his picture traced. His rule is this project's anchor, change the program and not the drawing."
+  },
+  {
+    "day": 176,
+    "date": "2026-12-11",
+    "title": "Scattered in Three Dimensions",
+    "filename": "mechanical-reverie-day-176-scattered-in-three-dimensions-2026-12-11.png",
+    "fitness": 6.625,
+    "genome": {
+      "gridCols": 8,
+      "gridRows": 12,
+      "cellPadding": 0.08062171664293702,
+      "rotation": 1.581553141427751,
+      "globalRotation": 0,
+      "paletteIndex": 9,
+      "bgDarkness": 0.06,
+      "gearDensity": 0.286,
+      "gearComplexity": 22,
+      "chainFrequency": 0.2338289448722558,
+      "pixelDensity": 0.4129541281851331,
+      "pixelSize": 7,
+      "flowScale": 0.006376941950047537,
+      "flowStrength": 1.7862719588825344,
+      "particleCount": 1856,
+      "clockSpeed": 0.010823132875736698,
+      "oscillation": 1.54701899177693,
+      "wMechanical": 0.9,
+      "wPixel": 0.05,
+      "wFlow": 0.05,
+      "wGeometric": 0.05,
+      "wOrganic": 0.05,
+      "wHatch": 0.05,
+      "hatchAngle": 1.9568424816040073,
+      "hatchSpacing": 11.081038404822385,
+      "pixelCharacter": "halftone",
+      "flowCharacter": "biological",
+      "mechanicalCharacter": "vectors",
+      "symmetry": 0,
+      "layerCount": 6,
+      "noiseOctaves": 4,
+      "noiseSeed": 1500.2,
+      "renderSeed": 246813579,
+      "disorder": 0.05,
+      "disorderMode": "uniform",
+      "disorderAngle": 4.743256980497183,
+      "stereo": true,
+      "stereoPair": true,
+      "stereoSeparation": 0.07,
+      "vectorInk": "#161616",
+      "vectorWeight": 1.7,
+      "plotterAzimuth": 0.5,
+      "plotterElevation": 0.42,
+      "paletteColors": [
+        "#141414",
+        "#1a1a1a",
+        "#202020",
+        "#161616",
+        "#1c1c1c",
+        "#f4f1ea",
+        "#171717",
+        "#131313"
+      ],
+      "vignetteStrength": 0,
+      "stereoPairScale": 0.55,
+      "stereoPairInset": 0.265
+    },
+    "certificate": {
+      "deterministic": true,
+      "checksum": "299934308a09647f3a3e31493c844855af43f459433353b5d26f1f3201116614",
+      "engineVersion": "v3.41.0",
+      "renderSeed": 246813579,
+      "noiseSeed": 1500.2,
+      "checksumStability": "dominant 7/7 — score deterministic by genome+seeds"
+    },
+    "curatorial": {
+      "score": "A",
+      "notes": "Noll stereo pair; opt-in side-by-side stereoPair compositor debut (v3.41.0). Hard-canonical 7/7. Seed pick #4 (user: tight diagonal).",
+      "condensedReason": "A. Michael Noll made his first computer art at Bell Labs in 1964; among the earliest was a set of fifty short straight lines of random length, their endpoints scattered by a pseudo-random generator through an imaginary cube and projected to two slightly different viewpoints so the pair fuses, through a stereoscope, into a cluster of sticks hanging in real depth. In his own 2026 words, quoted by NB: \"50 short lines... scattered randomly in three dimensions. I never knew that Dali even knew of my computer art, or had ever used it in his paintings, and was astonished to learn this after over a half century.\" The machine-made line, unknown to its author, had entered the painted canon. The engine answers with its own vectors character — fifty segments drawn from a single deterministic random stream (gearDensity 0.286 gives exactly Noll's 50) — rendered twice at a seven-hundredths-radian azimuth offset and laid down as a SIDE-BY-SIDE stereo pair (the new v3.41.0 stereoPair compositor), black ink (vectorInk) on warm paper with a flat ground (vignetteStrength 0). It is deliberately distinct from Day 107, which took the same discovery as a red/cyan anaglyph, and from Day 151's single flat cube: here the third dimension is made visible as the doubling itself, the two eyes the viewer must reconcile."
+    },
+    "tweetSummary": "A. Michael Noll in his own 2026 words on his 1964 50-random-lines-in-3D computer art, astonished that Dali knew of and used it in a painting. Image: the side-by-side stereo pair, black ink on white.",
+    "keyArtists": [
+      {
+        "name": "A. Michael Noll",
+        "role": "Bell Labs pioneer, 1964 random-line & stereographic computer art"
+      },
+      {
+        "name": "Salvador Dali",
+        "role": "painter who incorporated Noll's computer art"
+      }
+    ],
+    "themes": [
+      "stereoscopy",
+      "random lines in a cube",
+      "computer art enters the canon",
+      "plotter/ink-on-paper"
+    ],
+    "keyDetails": "A. Michael Noll (Bell Labs), 1964 — \"50 random lines in three dimensions\", the stereo pair Dali used in a painting. NB original, pinned, 40 likes.",
+    "description": "A. Michael Noll made his first computer art at Bell Labs in 1964; among the earliest was a set of fifty short straight lines of random length, their endpoints scattered by a pseudo-random generator through an imaginary cube and projected to two slightly different viewpoints so the pair fuses, through a stereoscope, into a cluster of sticks hanging in real depth. In his own 2026 words, quoted by NB: \"50 short lines... scattered randomly in three dimensions. I never knew that Dali even knew of my computer art, or had ever used it in his paintings, and was astonished to learn this after over a half century.\" The machine-made line, unknown to its author, had entered the painted canon. The engine answers with its own vectors character — fifty segments drawn from a single deterministic random stream (gearDensity 0.286 gives exactly Noll's 50) — rendered twice at a seven-hundredths-radian azimuth offset and laid down as a SIDE-BY-SIDE stereo pair (the new v3.41.0 stereoPair compositor), black ink (vectorInk) on warm paper with a flat ground (vignetteStrength 0). It is deliberately distinct from Day 107, which took the same discovery as a red/cyan anaglyph, and from Day 151's single flat cube: here the third dimension is made visible as the doubling itself, the two eyes the viewer must reconcile.",
+    "condensedReason": "A. Michael Noll made his first computer art at Bell Labs in 1964; among the earliest was a set of fifty short straight lines of random length, their endpoints scattered by a pseudo-random generator through an imaginary cube and projected to two slightly different viewpoints so the pair fuses, through a stereoscope, into a cluster of sticks hanging in real depth. In his own 2026 words, quoted by NB: \"50 short lines... scattered randomly in three dimensions. I never knew that Dali even knew of my computer art, or had ever used it in his paintings, and was astonished to learn this after over a half century.\" The machine-made line, unknown to its author, had entered the painted canon. The engine answers with its own vectors character — fifty segments drawn from a single deterministic random stream (gearDensity 0.286 gives exactly Noll's 50) — rendered twice at a seven-hundredths-radian azimuth offset and laid down as a SIDE-BY-SIDE stereo pair (the new v3.41.0 stereoPair compositor), black ink (vectorInk) on warm paper with a flat ground (vignetteStrength 0). It is deliberately distinct from Day 107, which took the same discovery as a red/cyan anaglyph, and from Day 151's single flat cube: here the third dimension is made visible as the doubling itself, the two eyes the viewer must reconcile."
   }
 ]

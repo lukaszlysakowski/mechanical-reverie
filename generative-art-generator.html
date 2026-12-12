@@ -483,7 +483,14 @@ let W = canvas.width, H = canvas.height;
 // hard-canonical.
 // v3.40.0 (Day 175 — Harold Cohen / AARON): adds the opt-in 'livingcolor' mechanicalCharacter — outline with
 // hidden-line removal + colour that misses the line. Additive; prior scores unchanged.
-const ENGINE_VERSION = 'v3.40.0';
+// v3.41.0 (Day 176 — A. Michael Noll, 2026 words on his 1964 3D line art × Dalí): opt-in, additive bits.
+// (1) drawVectorField honours g.vectorInk (single ink colour) and g.vectorWeight (line-width multiplier) when
+//     set — defaults (both unset) are bit-identical, so every prior vectors score is untouched.
+// (2) a SIDE-BY-SIDE stereo-PAIR compositor, gated by g.stereoPair (which also requires g.stereo): renders the
+// two eye passes as two panels (the black-on-white left/right-eye pair Noll published, the form that turned up
+// in Dalí's painting) instead of the v3.7.0 red/cyan anaglyph. Both gated → Day 107's anaglyph and every other
+// genome render bit-identical. Deterministic (both eyes reseed renderRng identically; differ only by azimuth).
+const ENGINE_VERSION = 'v3.41.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -1382,7 +1389,8 @@ function render(g, t = 0) {
   // v3.7.0 stereo anaglyph: when `stereo` is set (and this isn't already an inner eye pass),
   // hand off to the two-eye compositor, then fall through to the shared stats tail below.
   if (g.stereo && !g.__inner) {
-    renderStereoComposite(g, t);
+    if (g.stereoPair) renderStereoPair(g, t);   // v3.41.0 side-by-side pair (opt-in); else v3.7.0 anaglyph
+    else renderStereoComposite(g, t);
   } else {
   noise = new SimplexNoise(g.noiseSeed);
   // Deterministic render path: all stochastic draws below come from renderRng.
@@ -1484,6 +1492,38 @@ function renderStereoComposite(g, t) {
   ctx.drawImage(tint(L, '#ff0000'), 0, 0);     // left eye  → red
   ctx.drawImage(tint(R, '#00ffff'), 0, 0);     // right eye → cyan
   ctx.globalCompositeOperation = 'source-over';
+  drawVignette(g);
+}
+
+// ── v3.41.0 Stereo PAIR compositor (side-by-side) ──
+// Day 176, A. Michael Noll: his 1964 "50 short lines, random lengths, scattered randomly in three
+// dimensions" in the SIDE-BY-SIDE stereo pair he published (black ink on white paper) — the left-eye
+// and right-eye views that fuse to 3D, the very form of computer art that turned up, unknown to Noll,
+// inside a Dalí painting. Renders the score twice at ±stereoSeparation of projection azimuth (each a
+// normal inner render, drawVectorField reads g.__eyeAngle) and lays the two passes down as two panels
+// on the shared ground, rather than the v3.7.0 red/cyan anaglyph. Gated by g.stereoPair AND g.stereo,
+// so Day 107's anaglyph and every other genome are untouched. Deterministic: both eyes reseed renderRng
+// identically and differ ONLY by azimuth, so each line carries true horizontal disparity between panels.
+function renderStereoPair(g, t) {
+  const sep = g.stereoSeparation ?? 0.07;
+  const eye = (angle) => {
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const pCtx = ctx;
+    ctx = off.getContext('2d');
+    render(Object.assign({}, g, { __inner: true, stereo: false, __eyeAngle: angle, vignetteStrength: 0 }), t);
+    ctx = pCtx;
+    return off;
+  };
+  const L = eye(-sep), R = eye(+sep);
+  const pal = (Array.isArray(g.paletteColors) && g.paletteColors.length >= 6)
+    ? g.paletteColors : palettes[g.paletteIndex % palettes.length];
+  ctx.fillStyle = pal[5] || '#f4f1ea';
+  ctx.fillRect(0, 0, W, H);
+  const s = g.stereoPairScale ?? 0.46;            // each eye drawn at this fraction of full size
+  const inset = g.stereoPairInset ?? 0.265;       // panel centre as a fraction in from each side
+  const dw = W * s, dh = H * s, dy = H / 2 - dh / 2;
+  ctx.drawImage(L, 0, 0, W, H, W * inset - dw / 2, dy, dw, dh);
+  ctx.drawImage(R, 0, 0, W, H, W * (1 - inset) - dw / 2, dy, dw, dh);
   drawVignette(g);
 }
 
@@ -2348,8 +2388,8 @@ function drawVectorField(g, pal, t) {
   for (let i = 0; i < N; i++) {
     const a = proj(renderRng() * 2 - 1, renderRng() * 2 - 1, renderRng() * 2 - 1);
     const b = proj(renderRng() * 2 - 1, renderRng() * 2 - 1, renderRng() * 2 - 1);
-    ctx.strokeStyle = pal[i % pal.length];
-    ctx.lineWidth = 0.7 + (i % 3) * 0.45;
+    ctx.strokeStyle = g.vectorInk || pal[i % pal.length];   // v3.41.0 opt-in single ink; default unchanged
+    ctx.lineWidth = (0.7 + (i % 3) * 0.45) * (g.vectorWeight ?? 1);   // v3.41.0 opt-in weight; default unchanged
     ctx.globalAlpha = 0.9;
     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
   }
@@ -3005,7 +3045,34 @@ function capturePlotterStrokes(g, capOpts = {}) {
   if (capOpts.subdivHatch) cap._subdivHatch = capOpts.subdivHatch; // subdivide: hatch-fill cells by tone (drain)
   try { ctx = cap; W = Wc; H = Hc; render(g, 0); }
   finally { ctx = prevCtx; W = prevW; H = prevH; }
-  return cap._strokes;
+  // livingcolor forms run past the frame; the canvas hides that, a pen would not.
+  return g.mechanicalCharacter === 'livingcolor' ? clipStrokes(cap._strokes, Wc, Hc) : cap._strokes;
+}
+
+// Trim polylines to the canvas rectangle (Liang–Barsky), splitting where a line leaves the frame.
+function clipStrokes(strokes, w, h) {
+  const out = [];
+  for (const s of strokes) {
+    const pts = s.closed ? s.pts.concat([s.pts[0]]) : s.pts;
+    let run = [];
+    const flush = () => { if (run.length > 1) out.push(Object.assign({}, s, { pts: run, closed: false })); run = []; };
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [ax, ay] = pts[i], dx = pts[i + 1][0] - ax, dy = pts[i + 1][1] - ay;
+      let t0 = 0, t1 = 1, seen = true;
+      for (const [p, q] of [[-dx, ax], [dx, w - ax], [-dy, ay], [dy, h - ay]]) {
+        if (p === 0) { if (q < 0) seen = false; continue; }
+        const r = q / p;
+        if (p < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+      }
+      if (!seen || t0 > t1) { flush(); continue; }
+      if (t0 > 0) flush();
+      if (!run.length) run.push([ax + dx * t0, ay + dy * t0]);
+      run.push([ax + dx * t1, ay + dy * t1]);
+      if (t1 < 1) flush();
+    }
+    flush();
+  }
+  return out;
 }
 
 // ── Single-stroke (Hershey-style) PLOTTER FONT — so a plot can carry a caption the pen actually draws
