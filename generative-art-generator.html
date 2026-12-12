@@ -5390,18 +5390,33 @@ renderGrid._sheet = buildContactSheet;   // indirection keeps it a thin, testabl
 // across the WHOLE archive (recent tail + spread-out old sentinels) and classifies each result against that
 // audit baseline:
 //   OK          — reproduces its stored checksum (as it should).
-//   KNOWN-DRIFT — does not reproduce, but matches the drift value the 2026-11-29 audit already recorded (expected).
-//   DRIFT-MOVED — a known-drift gen whose CURRENT value differs even from the audit's recorded drift value
-//                 (= the engine moved it AGAIN since the audit — treat as an alarm).
-//   NEW-DRIFT   — does not reproduce AND is not in the known-drift baseline = THE ALARM: either this edit just
-//                 broke a score that used to reproduce, or a pre-existing drift the audit missed.
+//   KNOWN-DRIFT — does not reproduce, but matches the baseline's recorded value for this id (expected).
+//   DRIFT-MOVED — a baselined gen whose CURRENT value differs even from the baseline's recorded value
+//                 (= the engine moved it AGAIN since the baseline — treat as an alarm).
+//   NEW-DRIFT   — does not reproduce AND is not in the baseline = THE ALARM: either this edit just
+//                 broke a score that used to reproduce, or a pre-existing drift the baseline missed.
 // GATE: pass === (newDrift === 0 && driftMoved === 0). Run verifyArchive() after EVERY engine edit, before committing.
+//
+// ── ENVIRONMENT PORTABILITY (2026-12-11) ──────────────────────────────────────────────────────────
+// A render's SHA is NOT portable across rendering environments: single-layer scores (no inter-layer alpha
+// compositing) reproduce their stored checksum anywhere, but MULTI-LAYER alpha-blended scores composite with
+// sub-perceptual, environment-dependent GPU/ANGLE differences — STABLE within an environment (dominant 7/7),
+// but a DIFFERENT stable value in another. So the hardcoded KNOWN_DRIFT_2026_11_29 snapshot (captured in one
+// environment) shows ~34 "moved" + ~12 "new-drift" in a different environment even with ZERO code change —
+// proven 2026-12-11: the git-HEAD v3.39.0 engine, the exact code that was "57 OK / 39 known / 0 new / PASS" in
+// a prior session, scores 45/5/34/12 here; v3.40.0 and v3.41.0 score IDENTICALLY (livingcolor + stereoPair add
+// no drift). So drift that tracks LAYER COUNT (not engine version) is environment noise, NOT a regression.
+// FIX: the baseline is now ENVIRONMENT-LOCAL. Run captureC2Baseline() once at a known-good commit to snapshot
+// every certified score's dominant checksum for THIS environment -> generative-art-output/art/c2-baseline-local.json
+// (gitignored, never published). verifyArchive() loads it first and falls back to the hardcoded snapshot when
+// absent. Baseline and check then run in the SAME environment, so any DRIFT-MOVED/NEW-DRIFT is a REAL delta from
+// your edit. Recapture after deliberate engine changes that you've confirmed (e.g. via an A/B revert) are safe.
 //
 // opts: { recent (tail count, default 8), sentinels (old-gen sample count, default 12),
 //         days ([explicit day numbers] — overrides sampling), all (true = every certified entry),
 //         verbose (default true — console.table the rows) }
-// Returns { engineVersion, checked, ok, knownDrift, driftMoved, newDrift, pass, rows, alarms }.
-// Known-drift baseline from docs/drift-audit-2026-11-29.{md,json} (id -> drifted checksum, first 12 hex).
+// Returns { engineVersion, checked, ok, knownDrift, driftMoved, newDrift, pass, rows, alarms, baselineSource }.
+// Fallback known-drift baseline from docs/drift-audit-2026-11-29.{md,json} (id -> drifted checksum, first 12 hex).
 const KNOWN_DRIFT_2026_11_29 = {
     'd82': '52286e6da327', 'd83': 'f5cbe2ceecf7', 'd84': 'b888a14b33c5', 'd85': 'ea1157ee2088',
     'd86': 'c02b789378e7', 'd89': '25b12017f3c8', 'd90': '64697eee29fc', 'd91': '632d42b982ff',
@@ -5417,6 +5432,49 @@ const KNOWN_DRIFT_2026_11_29 = {
 };
 function _archiveId(entry) {
   return (entry.day != null) ? ('d' + entry.day) : ('t:' + entry.title);
+}
+// Environment-local C2 baseline (see ENVIRONMENT PORTABILITY note above). Loaded from the art dir if present;
+// maps archiveId -> full dominant checksum captured IN THIS ENVIRONMENT. Supersedes KNOWN_DRIFT_2026_11_29.
+const C2_LOCAL_BASELINE_PATH = 'generative-art-output/art/c2-baseline-local.json';
+async function _loadC2LocalBaseline() {
+  try {
+    const resp = await fetch(C2_LOCAL_BASELINE_PATH, { cache: 'no-store' });
+    if (!resp.ok) return null;
+    const j = await resp.json();
+    return (j && j.checksums && typeof j.checksums === 'object') ? j : null;
+  } catch (e) { return null; }
+}
+// Snapshot every certified score's dominant checksum for THIS environment and save the baseline. Run once at a
+// known-good commit (or after an engine change you've confirmed safe) so verifyArchive() has an environment-matched
+// baseline. Only calls certifyRender (never render), so ENGINE_VERSION and every stored checksum are untouched.
+async function captureC2Baseline(opts = {}) {
+  const n = opts.n ?? 7;
+  if (!ancestryEntries.length) await loadSelectedGenomes();
+  const cert = [];
+  ancestryEntries.forEach((e, i) => {
+    if (e && e.genome && e.certificate && e.certificate.checksum) cert.push({ genNum: i + 1, entry: e });
+  });
+  const checksums = {}; let reproduced = 0, drifted = 0;
+  for (const { entry } of cert) {
+    const dom = await _dominantChecksum(entry.genome, n);
+    checksums[_archiveId(entry)] = dom.checksum;
+    if (dom.checksum === entry.certificate.checksum) reproduced++; else drifted++;
+  }
+  const payload = {
+    note: 'Environment-local C2 baseline — dominant checksums captured in THIS rendering environment. Gitignored; never published. Regenerate with captureC2Baseline() after a confirmed-safe engine change.',
+    engineVersion: ENGINE_VERSION,
+    capturedAt: new Date().toISOString(),
+    userAgent: navigator.userAgent,
+    entries: cert.length, reproducedStored: reproduced, driftedFromStored: drifted,
+    checksums
+  };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 1))));
+  const resp = await fetch('http://localhost:8767/save', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ filename: 'c2-baseline-local.json', data: 'data:application/json;base64,' + b64 })
+  });
+  const txt = await resp.text();
+  return { entries: cert.length, reproducedStored: reproduced, driftedFromStored: drifted, saved: txt };
 }
 // Dominant checksum over n performances — honours the soft-canonical doctrine (certify by STABILITY, not one
 // pair): dense multi-layer scores show sub-perceptual GPU-LSB noise, so a single pass can land on a neighbour.
@@ -5437,6 +5495,15 @@ async function verifyArchive(opts = {}) {
     if (e && e.genome && e.certificate && e.certificate.checksum) cert.push({ genNum: i + 1, entry: e });
   });
   if (!cert.length) { console.warn('verifyArchive: no certified entries found'); return null; }
+
+  // Prefer the environment-local baseline (captureC2Baseline); fall back to the hardcoded 2026-11-29 snapshot.
+  const local = await _loadC2LocalBaseline();
+  const baselineOf = local
+    ? (entry) => local.checksums[_archiveId(entry)] || null
+    : (entry) => KNOWN_DRIFT_2026_11_29[_archiveId(entry)] || null;
+  const baselineSource = local
+    ? ('local c2-baseline-local.json (' + (local.capturedAt || '?') + ', ' + (local.engineVersion || '?') + ')')
+    : 'hardcoded KNOWN_DRIFT_2026_11_29 (cross-environment — may be stale)';
 
   // Choose the sample of gen numbers to check.
   let sample;
@@ -5469,7 +5536,7 @@ async function verifyArchive(opts = {}) {
   const alarms = [];
   for (const { genNum, entry } of sample) {
     const stored = entry.certificate.checksum;
-    const baseline = KNOWN_DRIFT_2026_11_29[_archiveId(entry)] || null;
+    const baseline = baselineOf(entry);
     const c = await certifyRender(entry.genome);
     let now = c.checksum, det = c.deterministic, dominance = '1/1';
     const id = _archiveId(entry);
@@ -5495,7 +5562,7 @@ async function verifyArchive(opts = {}) {
   }
 
   const pass = (newDrift === 0 && driftMoved === 0);
-  const result = { engineVersion: ENGINE_VERSION, checked: rows.length, ok, knownDrift, driftMoved, newDrift, pass, rows, alarms };
+  const result = { engineVersion: ENGINE_VERSION, checked: rows.length, ok, knownDrift, driftMoved, newDrift, pass, rows, alarms, baselineSource };
   if (verbose) {
     try { console.table(rows); } catch (e) {}
     const tag = pass ? 'C2-GREEN ✓' : 'C2-ALARM ✗';
