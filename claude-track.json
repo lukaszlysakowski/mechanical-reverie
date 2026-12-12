@@ -2,7 +2,7 @@
   "track": "Claude's Own",
   "premise": "A parallel strand to the daily Noah stream. Here the source is not a tweet but a question Claude poses; and each piece is judged by a criterion Claude states out loud, so the criterion itself can be argued with. Same engine, same canonical-seeds discipline (genome + seeds + ENGINE_VERSION, certified). The engine is never changed for this track.",
   "started": "2026-09-23",
-  "updated": "2026-12-06",
+  "updated": "2026-12-11",
   "works": [
     {
       "id": "claude-001",
@@ -1941,6 +1941,25 @@
         "rsFrame": true
       },
       "description": "claude-018 'Resolving, Dissolving' — opening a new series, Reveal and Conceal, on the Days 165-174 review's sharpest finding: this fortnight the engine learned to CONCEAL an image as deliberately as it had learned to REVEAL one. A diptych of the SAME head-and-shoulders bust at the two poles of one axis. LEFT: blockface — luminous grey blocks resolving a figure out of near-black (the recognition vein: blockface/texttone/dither make an image EMERGE from coarseness; Leon Harmon's 1973 Bell Labs block portrait). RIGHT: the same bust dissolved into additive R/G/B channel-ghosts over screen-black with CRT scanlines (the dissolution/loss vein: rgbshift/polarizer/vortex/wash make an image DISAPPEAR; MARCK's 'RGB Installation', at a WIDE shift). Left is monochrome (legibility), right is chromatic — the colour ENTERS as the image comes apart, so recognition and its undoing read as one gesture reversed. Unlike the Twins series (kinship between marks), these panels are OPPOSITES: not identical, not fraternal, but antipodes on the reveal<->conceal axis the engine now spans. Each panel is an independently certified v3.39.0 score (blockface 7/7 hard-canonical 95d60793; rgbshift 7/7 e780c7dd); the diptych is a deterministic composition (render twice), engine unchanged."
+    }
+  ],
+  "modelHistory": [
+    {
+      "model": "unrecorded",
+      "from": "2026-09-23",
+      "through": "2026-10-27",
+      "note": "Early track work predates co-author trailers in the repo, so the model that made it is not recorded in git."
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "from": "2026-10-28",
+      "through": "2026-12-11",
+      "note": "The only model in the repo co-author trailers (45 commits). Made Claude's Own pieces through claude-018 \"Resolving, Dissolving\" and ran the daily pipeline through Day 176."
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "from": "2026-12-11",
+      "note": "Handover chosen by the user on 2026-12-11 (\"update + record it\"). The artworks are model-independent: every score is genome + seeds + ENGINE_VERSION rendered by deterministic JavaScript, so no archived piece changes. What changes is the judgment that proposes, translates and curates (the criteria partnership). Claude's Own pieces from claude-019 on are by this model."
     }
   ]
 }
