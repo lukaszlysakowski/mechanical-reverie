@@ -494,7 +494,9 @@ let W = canvas.width, H = canvas.height;
 // 'radiance'. g.radInner sets the aura gap as a fraction of ray length (default 0.28 = the v3.24.0 constant,
 // so every prior radiance score is bit-identical). A large gap turns a star-burst into Haring's halo: short
 // ticks ringing an empty centre, the glow around an object rather than a snowflake.
-const ENGINE_VERSION = 'v3.42.0';
+// v3.42.1 (claude-019 re-render): opt-in g.radContain keeps every radiance burst whole inside the frame. It
+// remaps the SAME two centre draws (same renderRng order), so with radContain unset every score is bit-identical.
+const ENGINE_VERSION = 'v3.42.1';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -1904,10 +1906,12 @@ function drawRadiance(g, pal, t) {
   const dot      = g.radDot !== false;
   const blackChance = clamp(g.radBlackChance ?? 0.18, 0, 1);
   const black    = g.radBlack || '#0a0a0f';
+  const contain  = g.radContain === true;                                 // v3.42.1 opt-in
   ctx.lineCap = 'round';
   for (let i = 0; i < M; i++) {
-    const cx = renderRng() * W;
-    const cy = renderRng() * H;
+    const ux = renderRng(), uy = renderRng();                             // same draws, same order as before v3.42.1
+    let cx = ux * W;
+    let cy = uy * H;
     const scl = (1 - scaleVar) + scaleVar * (0.4 + 1.2 * renderRng());    // size variety
     const rays = baseRays + (renderRng() < 0.4 ? 1 : 0);
     const rot = renderRng() * Math.PI * 2;
@@ -1915,6 +1919,11 @@ function drawRadiance(g, pal, t) {
     const col = useBlack ? black : ramp[Math.floor(renderRng() * ramp.length) % ramp.length];
     const L = len * scl;
     const w = Math.max(1.5, weight * scl);
+    if (contain) {                                                         // v3.42.1: keep the whole burst inside the frame
+      const R = Math.min(L + w, W / 2, H / 2);
+      cx = R + ux * (W - 2 * R);
+      cy = R + uy * (H - 2 * R);
+    }
     const innerR = L * clamp(g.radInner ?? 0.28, 0, 0.9);                  // the aura gap around the centre (v3.42.0 knob)
     ctx.strokeStyle = col; ctx.lineWidth = w; ctx.globalAlpha = 0.95;
     for (let k = 0; k < rays; k++) {
