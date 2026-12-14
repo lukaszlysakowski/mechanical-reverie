@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "concepts": [
     {
       "id": "bell-labs",
@@ -595,6 +595,10 @@
         {
           "gen": 175,
           "why": "Perfect for a Computer — Haring's Untitled (1987) video game; the 'radiance' mark (gen 160) recoloured to the video-game computer-paint register on Haring's RED ground. His bold line built FOR the computer screen = the room's thesis made literal."
+        },
+        {
+          "gen": 184,
+          "why": "Haring's subway chalk, not his colour: his radiance drawn as haloes around an empty centre, after a 1983 chalk drawing of radiant computers."
         }
       ]
     },
@@ -956,6 +960,10 @@
         {
           "gen": 182,
           "why": "Cohen's AARON, the program that decides what stands in front and where the line stops"
+        },
+        {
+          "gen": 184,
+          "why": "Haring's 1983 rebuttal, 'the human imagination cannot be programmed by a computer', answered by a program that can draw the glow but leaves the centre empty."
         }
       ]
     },

@@ -490,7 +490,11 @@ let W = canvas.width, H = canvas.height;
 // two eye passes as two panels (the black-on-white left/right-eye pair Noll published, the form that turned up
 // in Dalí's painting) instead of the v3.7.0 red/cyan anaglyph. Both gated → Day 107's anaglyph and every other
 // genome render bit-identical. Deterministic (both eyes reseed renderRng identically; differ only by azimuth).
-const ENGINE_VERSION = 'v3.41.0';
+// v3.42.0 (Day 177, Keith Haring's 1983 subway chalk drawing of a radiant computer): one opt-in knob on
+// 'radiance'. g.radInner sets the aura gap as a fraction of ray length (default 0.28 = the v3.24.0 constant,
+// so every prior radiance score is bit-identical). A large gap turns a star-burst into Haring's halo: short
+// ticks ringing an empty centre, the glow around an object rather than a snowflake.
+const ENGINE_VERSION = 'v3.42.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -1911,7 +1915,7 @@ function drawRadiance(g, pal, t) {
     const col = useBlack ? black : ramp[Math.floor(renderRng() * ramp.length) % ramp.length];
     const L = len * scl;
     const w = Math.max(1.5, weight * scl);
-    const innerR = L * 0.28;                                               // the aura gap around the centre
+    const innerR = L * clamp(g.radInner ?? 0.28, 0, 0.9);                  // the aura gap around the centre (v3.42.0 knob)
     ctx.strokeStyle = col; ctx.lineWidth = w; ctx.globalAlpha = 0.95;
     for (let k = 0; k < rays; k++) {
       const a = rot + (k / rays) * Math.PI * 2 + (renderRng() - 0.5) * jitter;
