@@ -501,7 +501,11 @@ let W = canvas.width, H = canvas.height;
 // bands; lpScale · lpContrast) and OVERSTRIKE ramp entries (a multi-character lpGlyphs entry strikes every
 // character in one cell, how line printers built dark tones). Both absent → byte-identical; every archive
 // checksum unchanged. Deterministic (noise + genome, no Math.random).
-const ENGINE_VERSION = 'v3.43.0';
+// v3.44.0 (Day 179, Harold Cohen's 1980 Computer Museum lecture on the minimum configuration of marks that
+// functions as an image): opt-in g.lcColor === false draws 'livingcolor' as AARON did before colour, black
+// line on paper. Forms still fill with paper so hidden lines stay hidden; the colour washes are skipped.
+// Absent → byte-identical; every archive checksum unchanged.
+const ENGINE_VERSION = 'v3.44.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -2727,6 +2731,7 @@ function drawLivingColor(g, pal, t) {
   const lineW    = clamp(g.lcLine ?? 2.1, 0.8, 5);
   const speckle  = clamp(g.lcSpeckle ?? 0.5, 0, 1);
   const loose    = clamp(g.lcLoose ?? 0, 0, 1);        // 0 = standing assemblies · 1 = the same parts let go
+  const lineOnly = g.lcColor === false;                  // v3.44.0 opt-in: AARON before colour (black line, paper)
   const rnd = (a, b) => a + renderRng() * (b - a);
   const pick = (arr) => arr[Math.floor(renderRng() * arr.length) % arr.length];
   const rgb = (n) => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -2882,6 +2887,7 @@ function drawLivingColor(g, pal, t) {
     });
     trace(rim); ctx.fillStyle = css(PAPER); ctx.fill();
     trace(f.pts); ctx.fill();                                   // the form hides what stands behind it
+    if (lineOnly) continue;                                     // v3.44.0: paper fill only; hidden lines still hidden
     const a = rnd(0, Math.PI * 2), d = miss * Math.min(14, 3 + Math.min(x1 - x0, y1 - y0) * 0.22);
     const wash = wander(f.pts, 2 + miss * 7);
     trace(wash, Math.cos(a) * d, Math.sin(a) * d); ctx.fillStyle = css(f.color); ctx.fill();

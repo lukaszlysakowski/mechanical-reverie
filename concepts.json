@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "concepts": [
     {
       "id": "bell-labs",
@@ -921,6 +921,10 @@
         {
           "gen": 185,
           "why": "Digits completed by the eye into tone: Peterson's Mona printout, with the sitter left out so only the completing remains."
+        },
+        {
+          "gen": 186,
+          "why": "Cohen's minimum configuration: a few scattered forms the eye still completes into a scene no one intended."
         }
       ]
     },
@@ -968,6 +972,10 @@
         {
           "gen": 184,
           "why": "Haring's 1983 rebuttal, 'the human imagination cannot be programmed by a computer', answered by a program that can draw the glow but leaves the centre empty."
+        },
+        {
+          "gen": 186,
+          "why": "Cohen in 1980: intention is read into the marks, not put there; the machine's drawing is completed by the viewer."
         }
       ]
     },
@@ -1125,6 +1133,10 @@
         {
           "gen": 182,
           "why": "AARON itself: a program that plans, occludes and colours; the engine learns its ancestor's grammar"
+        },
+        {
+          "gen": 186,
+          "why": "Cohen's AARON before colour: the program's line alone, at the fewest marks that still read as a scene."
         }
       ]
     },
