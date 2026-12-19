@@ -21,7 +21,7 @@
     ]
   },
   "challengeMargin": 0.05,
-  "updated": "2026-12-18T05:04:35Z",
+  "updated": "2026-12-19T17:17:34Z",
   "cells": {
     "mathematical|gear|light": {
       "fitness": 6.775,
@@ -4128,185 +4128,369 @@
         "date": null
       },
       "since": "2026-12-18T05:03:19Z"
+    },
+    "dispersal|gait|dark": {
+      "fitness": 6.625,
+      "genome": {
+        "gridCols": 12,
+        "gridRows": 9,
+        "cellPadding": 0.15782711093282054,
+        "rotation": 2.122444972988037,
+        "globalRotation": 0,
+        "paletteIndex": 9,
+        "bgDarkness": 0.85,
+        "gearDensity": 0.5,
+        "gearComplexity": 12,
+        "chainFrequency": 0.628068294767148,
+        "pixelDensity": 0.8461850851011826,
+        "pixelSize": 4,
+        "flowScale": 0.005625597296065566,
+        "flowStrength": 1.635114985015989,
+        "particleCount": 1347,
+        "clockSpeed": 0.01458371294016359,
+        "oscillation": 2.4401538033277044,
+        "wMechanical": 0.9,
+        "wPixel": 0.05,
+        "wFlow": 0.05,
+        "wGeometric": 0.05,
+        "wOrganic": 0.05,
+        "wHatch": 0.05,
+        "hatchAngle": 1.2923519585112748,
+        "hatchSpacing": 18.537039039919758,
+        "pixelCharacter": "nested",
+        "flowCharacter": "dispersal",
+        "mechanicalCharacter": "gait",
+        "symmetry": 0,
+        "layerCount": 6,
+        "noiseOctaves": 2,
+        "noiseSeed": 2006,
+        "renderSeed": 2006,
+        "disorder": 0.05,
+        "disorderMode": "uniform",
+        "disorderAngle": 0.6334230139298235,
+        "paletteColors": [
+          "#c9cdd2",
+          "#8d9196",
+          "#5a5e63",
+          "#3d7bd9",
+          "#2a2c30",
+          "#16171a",
+          "#0a0a0c",
+          "#e8eaec"
+        ],
+        "vignetteStrength": 0,
+        "gtInk": "#c9cdd2",
+        "gtShadow": "#000000",
+        "gtScreen": "#3d7bd9",
+        "gtGround": "#16171a",
+        "gtScale": 1.4,
+        "gtSteps": 28,
+        "gtCycles": 3.5,
+        "gtDrift": -0.15,
+        "gtHorizon": 0.74,
+        "gtFade": 0.06,
+        "gtWeight": 1.1
+      },
+      "provenance": {
+        "type": "archive-winner",
+        "gen": 187,
+        "day": 180,
+        "date": "2026-12-19",
+        "title": "Walking Head",
+        "filename": "mechanical-reverie-day-180-walking-head-2026-12-19.png"
+      },
+      "since": "2026-12-19T17:17:34Z"
+    },
+    "oscilloscope|gait|dark": {
+      "fitness": 5.011424657905685,
+      "genome": {
+        "gridCols": 12,
+        "gridRows": 11,
+        "cellPadding": 0.10842253356920854,
+        "rotation": 2.196518039209892,
+        "globalRotation": -0.10274674722687355,
+        "paletteIndex": 12,
+        "bgDarkness": 0.6946452959599068,
+        "gearDensity": 0.9247404578846959,
+        "gearComplexity": 21,
+        "chainFrequency": 0.1985566032246453,
+        "pixelDensity": 0.9683437525116325,
+        "pixelSize": 3,
+        "flowScale": 0.009621730454494694,
+        "flowStrength": 3.3607801116198184,
+        "particleCount": 420,
+        "clockSpeed": 0.009258947073640285,
+        "oscillation": 0.7374819388492166,
+        "wMechanical": 0.631147585500787,
+        "wPixel": 0.5410236551851837,
+        "wFlow": 0.5128224554819534,
+        "wGeometric": 0.9459473426624209,
+        "wOrganic": 0.36532088753816216,
+        "wHatch": 0.5283444569877234,
+        "hatchAngle": 1.9024739525950274,
+        "hatchSpacing": 14.703553957341413,
+        "pixelCharacter": "nested",
+        "flowCharacter": "oscilloscope",
+        "mechanicalCharacter": "gait",
+        "symmetry": 2,
+        "layerCount": 3,
+        "noiseOctaves": 2,
+        "noiseSeed": 1706.4464228919219,
+        "renderSeed": 1659144633,
+        "disorder": 0.19036950010001255,
+        "disorderMode": "radial",
+        "disorderAngle": 1.7189776341027563
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 180 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-19T17:12:11Z"
+    },
+    "mathematical|gait|dark": {
+      "fitness": 4.922956201259665,
+      "genome": {
+        "gridCols": 12,
+        "gridRows": 10,
+        "cellPadding": 0.12663555808448645,
+        "rotation": 4.45686837519716,
+        "globalRotation": -0.06367104602896255,
+        "paletteIndex": 9,
+        "bgDarkness": 0.7371109328793436,
+        "gearDensity": 0.46495090200151085,
+        "gearComplexity": 15,
+        "chainFrequency": 0.6942744448799169,
+        "pixelDensity": 0.7348955722823913,
+        "pixelSize": 8,
+        "flowScale": 0.005464062625048851,
+        "flowStrength": 3.0838220569401056,
+        "particleCount": 1528,
+        "clockSpeed": 0.019137828258292706,
+        "oscillation": 1.3620666455152461,
+        "wMechanical": 0.5823835703298689,
+        "wPixel": 0.2985774475543271,
+        "wFlow": 0.6072279900503367,
+        "wGeometric": 0.3298366151125035,
+        "wOrganic": 0.7402420018184438,
+        "wHatch": 0.1348614070910336,
+        "hatchAngle": 1.0191254873767939,
+        "hatchSpacing": 8.72120267508612,
+        "pixelCharacter": "shard",
+        "flowCharacter": "mathematical",
+        "mechanicalCharacter": "gait",
+        "symmetry": 3,
+        "layerCount": 4,
+        "noiseOctaves": 3,
+        "noiseSeed": 4082.9277929214245,
+        "renderSeed": 1269358974.4168823,
+        "disorder": 0.6763720098249304,
+        "disorderMode": "radial",
+        "disorderAngle": 2.786484397587218
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 180 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-19T17:12:11Z"
+    },
+    "dispersal|plotter|dark": {
+      "fitness": 4.483191035471974,
+      "genome": {
+        "gridCols": 20,
+        "gridRows": 5,
+        "cellPadding": 0.03659218282723518,
+        "rotation": 1.065300662241225,
+        "globalRotation": 0.10252158724762825,
+        "paletteIndex": 10,
+        "bgDarkness": 0.6550287554153342,
+        "gearDensity": 0.15667107465523855,
+        "gearComplexity": 8,
+        "chainFrequency": 0.23993254779213857,
+        "pixelDensity": 0.2436819028625805,
+        "pixelSize": 8,
+        "flowScale": 0.01759841923381756,
+        "flowStrength": 3.469611682066021,
+        "particleCount": 527,
+        "clockSpeed": 0.01527900859891896,
+        "oscillation": 1.8963070329976017,
+        "wMechanical": 0.7057078612917052,
+        "wPixel": 0.7392936309909444,
+        "wFlow": 0.09909543327551959,
+        "wGeometric": 0.7190091768971392,
+        "wOrganic": 1,
+        "wHatch": 0.33580143117182115,
+        "hatchAngle": 0.8201623896654882,
+        "hatchSpacing": 8.088833077464738,
+        "pixelCharacter": "grain",
+        "flowCharacter": "dispersal",
+        "mechanicalCharacter": "plotter",
+        "symmetry": 0,
+        "layerCount": 5,
+        "noiseOctaves": 2,
+        "noiseSeed": 1666.4866424638358,
+        "renderSeed": 1976310358,
+        "disorder": 0.8633640029939076,
+        "disorderMode": "uniform",
+        "disorderAngle": 0.31468568338967434
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 180 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-19T17:12:11Z"
+    },
+    "dispersal|gait|light": {
+      "fitness": 4.450086466302998,
+      "genome": {
+        "gridCols": 17,
+        "gridRows": 10,
+        "cellPadding": 0.1064605148175655,
+        "rotation": 2.932821214112088,
+        "globalRotation": -0.005773095861057518,
+        "paletteIndex": 11,
+        "bgDarkness": 0.4697179223621615,
+        "gearDensity": 0.8241202397101836,
+        "gearComplexity": 14,
+        "chainFrequency": 0.14297534126190098,
+        "pixelDensity": 0.580397694813992,
+        "pixelSize": 4,
+        "flowScale": 0.009801972611217026,
+        "flowStrength": 3.2608737589499865,
+        "particleCount": 827,
+        "clockSpeed": 0.012429848989984697,
+        "oscillation": 1.9304060330559767,
+        "wMechanical": 0.7315007918096262,
+        "wPixel": 0.8652784943704469,
+        "wFlow": 0.37179188142760233,
+        "wGeometric": 0.7230377067945264,
+        "wOrganic": 0.12127332242846378,
+        "wHatch": 0.4106694739750949,
+        "hatchAngle": 2.4456910048780927,
+        "hatchSpacing": 18.631823286506815,
+        "pixelCharacter": "halftone",
+        "flowCharacter": "dispersal",
+        "mechanicalCharacter": "gait",
+        "symmetry": 1,
+        "layerCount": 4,
+        "noiseOctaves": 1,
+        "noiseSeed": 1971.8283448864486,
+        "renderSeed": 1864904045.5251007,
+        "disorder": 0.14215421994219526,
+        "disorderMode": "linear",
+        "disorderAngle": 2.7578141269878067
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 180 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-19T17:12:11Z"
+    },
+    "transit|gait|dark": {
+      "fitness": 3.5943263939553676,
+      "genome": {
+        "gridCols": 16,
+        "gridRows": 5,
+        "cellPadding": 0.18196402666017034,
+        "rotation": 5.219549461592565,
+        "globalRotation": 0.045531302640153454,
+        "paletteIndex": 9,
+        "bgDarkness": 0.699761067562481,
+        "gearDensity": 0.8650351299477574,
+        "gearComplexity": 21,
+        "chainFrequency": 0.7727479516514393,
+        "pixelDensity": 0.6023117894014628,
+        "pixelSize": 8,
+        "flowScale": 0.01743985196226913,
+        "flowStrength": 1.9142352505488442,
+        "particleCount": 1296,
+        "clockSpeed": 0.015343227890429714,
+        "oscillation": 1.6736161709291228,
+        "wMechanical": 0.49933526459610317,
+        "wPixel": 0.03923403774198596,
+        "wFlow": 1,
+        "wGeometric": 0.17767705063554462,
+        "wOrganic": 0.8388435473512079,
+        "wHatch": 0.6492995473162791,
+        "hatchAngle": 1.0761456223465826,
+        "hatchSpacing": 19.344136928612684,
+        "pixelCharacter": "shard",
+        "flowCharacter": "transit",
+        "mechanicalCharacter": "gait",
+        "symmetry": 4,
+        "layerCount": 3,
+        "noiseOctaves": 4,
+        "noiseSeed": 3418.768758815327,
+        "renderSeed": 261607886,
+        "disorder": 0.4514915889531762,
+        "disorderMode": "linear",
+        "disorderAngle": 1.3600890809700457
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 180 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-19T17:12:11Z"
+    },
+    "biological|gait|dark": {
+      "fitness": 3.4764316859065314,
+      "genome": {
+        "gridCols": 17,
+        "gridRows": 7,
+        "cellPadding": 0.1683425184395499,
+        "rotation": 0.6084124031969396,
+        "globalRotation": -0.04009677036996901,
+        "paletteIndex": 6,
+        "bgDarkness": 0.7317391353704166,
+        "gearDensity": 0.2853573890396593,
+        "gearComplexity": 22,
+        "chainFrequency": 0.4598298347794566,
+        "pixelDensity": 0.6965644179459188,
+        "pixelSize": 4,
+        "flowScale": 0.013637431514196344,
+        "flowStrength": 3.3514057457539406,
+        "particleCount": 1050,
+        "clockSpeed": 0.009728138487791521,
+        "oscillation": 2.1394189720865917,
+        "wMechanical": 0.8005830893333657,
+        "wPixel": 0.05089595925426358,
+        "wFlow": 0.07829844656647128,
+        "wGeometric": 0.21567175290279925,
+        "wOrganic": 0.30427073992137826,
+        "wHatch": 0.5855747688749969,
+        "hatchAngle": 1.699549401125278,
+        "hatchSpacing": 15.502952493873977,
+        "pixelCharacter": "halftone",
+        "flowCharacter": "biological",
+        "mechanicalCharacter": "gait",
+        "symmetry": 1,
+        "layerCount": 3,
+        "noiseOctaves": 3,
+        "noiseSeed": 3439.0280362634153,
+        "renderSeed": 888033882.0839003,
+        "disorder": 0.46228286407207003,
+        "disorderMode": "linear",
+        "disorderAngle": 3.904694263139455
+      },
+      "provenance": {
+        "type": "candidate",
+        "source": "Day 180 candidates",
+        "day": null,
+        "date": null
+      },
+      "since": "2026-12-19T17:12:11Z"
     }
   },
   "challengeLog": [
-    {
-      "ts": "2026-09-11T20:19:26Z",
-      "cell": "biological|gear|dark",
-      "challengerFitness": 5.4166,
-      "incumbentFitness": 6.6725,
-      "result": "held",
-      "source": "Day 112 candidates"
-    },
-    {
-      "ts": "2026-09-11T20:19:26Z",
-      "cell": "geo|rectangle|uniform|light",
-      "challengerFitness": 6.82,
-      "incumbentFitness": 6.805,
-      "result": "dethroned",
-      "source": "seed gen 117"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|circuit|light",
-      "challengerFitness": 5.7699,
-      "incumbentFitness": 6.7425,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 5.5962,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "oscilloscope|gear|light",
-      "challengerFitness": 5.5126,
-      "incumbentFitness": null,
-      "result": "placed-empty",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 5.3314,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "mathematical|gear|light",
-      "challengerFitness": 5.3242,
-      "incumbentFitness": 6.775,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 5.1596,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 4.9328,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "vortex|gear|light",
-      "challengerFitness": 4.7825,
-      "incumbentFitness": 6.581,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "biological|gear|light",
-      "challengerFitness": 4.5336,
-      "incumbentFitness": 6.861,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|circuit|light",
-      "challengerFitness": 4.4872,
-      "incumbentFitness": 6.7425,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 4.2966,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|led|light",
-      "challengerFitness": 3.2466,
-      "incumbentFitness": 6.574,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|circuit|light",
-      "challengerFitness": 5.7699,
-      "incumbentFitness": 6.7425,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|circuit|light",
-      "challengerFitness": 5.3244,
-      "incumbentFitness": 6.7425,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|circuit|light",
-      "challengerFitness": 5.7784,
-      "incumbentFitness": 6.7425,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 5.5962,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 5.2164,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "transit|gear|light",
-      "challengerFitness": 5.5962,
-      "incumbentFitness": 6.6885,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "oscilloscope|gear|light",
-      "challengerFitness": 5.5126,
-      "incumbentFitness": 5.5126,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
-    {
-      "ts": "2026-09-12T18:59:35Z",
-      "cell": "oscilloscope|gear|light",
-      "challengerFitness": 5.5199,
-      "incumbentFitness": 5.5126,
-      "result": "held",
-      "source": "Day 113 candidates"
-    },
     {
       "ts": "2026-09-12T18:59:35Z",
       "cell": "oscilloscope|gear|light",
@@ -6530,6 +6714,182 @@
       "incumbentFitness": 5.4822,
       "result": "held",
       "source": "Day 179 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.4028,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.325,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "mathematical|led|dark",
+      "challengerFitness": 5.3037,
+      "incumbentFitness": 6.8288,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gear|dark",
+      "challengerFitness": 5.292,
+      "incumbentFitness": 6.705,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "oscilloscope|gait|dark",
+      "challengerFitness": 5.0114,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "mathematical|gait|dark",
+      "challengerFitness": 4.923,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 4.8466,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 4.7427,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|plotter|dark",
+      "challengerFitness": 4.4832,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|light",
+      "challengerFitness": 4.4501,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "transit|gait|dark",
+      "challengerFitness": 3.5943,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "biological|gait|dark",
+      "challengerFitness": 3.4764,
+      "incumbentFitness": null,
+      "result": "placed-empty",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.4011,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.4028,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.4028,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.325,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.325,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 5.3487,
+      "incumbentFitness": 5.4028,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "mathematical|led|dark",
+      "challengerFitness": 5.3136,
+      "incumbentFitness": 6.8288,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "mathematical|led|dark",
+      "challengerFitness": 5.201,
+      "incumbentFitness": 6.8288,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:12:11Z",
+      "cell": "mathematical|led|dark",
+      "challengerFitness": 5.3037,
+      "incumbentFitness": 6.8288,
+      "result": "held",
+      "source": "Day 180 candidates"
+    },
+    {
+      "ts": "2026-12-19T17:17:34Z",
+      "cell": "dispersal|gait|dark",
+      "challengerFitness": 6.625,
+      "incumbentFitness": 5.4028,
+      "result": "dethroned",
+      "source": "seed gen 187"
     }
   ],
   "frontierState": {
@@ -6596,7 +6956,8 @@
       "console",
       "aerosol",
       "fingerprint",
-      "livingcolor"
+      "livingcolor",
+      "gait"
     ]
   },
   "legacyNote": "Coordinates from earlier engine versions that the current engine cannot produce ('data' flow renders no flow layer; 'armature' mech falls back to gear). Real archived pieces occupy these cells, so they are preserved and displayed, but they are excluded from the frontier and from coverage."

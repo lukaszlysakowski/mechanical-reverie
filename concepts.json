@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "concepts": [
     {
       "id": "bell-labs",
@@ -830,6 +830,10 @@
         {
           "gen": 181,
           "why": "Against the Fading — 760 filament-gestures of a single ochre pigment as a field: dense and bright at one pole, thinning toward the other where the image dissolves. Density as composition, meaning in the distribution — the multitude loosening into scatter (Beak Jungki, via NB)."
+        },
+        {
+          "gen": 187,
+          "why": "One machine repeated into a field: twenty-eight exposures of a six-legged walk become a woven multitude."
         }
       ]
     },
@@ -1023,6 +1027,10 @@
         {
           "gen": 180,
           "why": "A transparent-LED MOVING-image work — archival astronomical + microscopic footage abstracted into a shifting grain field; a time-based piece caught as one frozen instant (as Dupuy's dust is)."
+        },
+        {
+          "gen": 187,
+          "why": "Stelarc's walking robot as a Marey multiple exposure: the composition is the walk, time laid out as a lattice of legs."
         }
       ]
     },

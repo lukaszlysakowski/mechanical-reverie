@@ -505,7 +505,11 @@ let W = canvas.width, H = canvas.height;
 // functions as an image): opt-in g.lcColor === false draws 'livingcolor' as AARON did before colour, black
 // line on paper. Forms still fill with paper so hidden lines stay hidden; the colour washes are skipped.
 // Absent → byte-identical; every archive checksum unchanged.
-const ENGINE_VERSION = 'v3.44.0';
+// v3.45.0 (Day 180, Stelarc's 'Walking Head', 2006, via NB 'the era of Robotic Sculpture'): opt-in
+// mechanicalCharacter 'gait', a six-legged machine walking, drawn as a chronophotographic multiple exposure of
+// jointed hip-knee-foot linkages in a tripod gait, with cast shadows. Not in MECH_CHARS; additive; every archive
+// checksum unchanged.
+const ENGINE_VERSION = 'v3.45.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -1716,6 +1720,7 @@ function drawMechanical(g, pal, t) {
   if (ch === 'aerosol')  { drawAerosol(g, pal, t);      return; }
   if (ch === 'fingerprint') { drawFingerprint(g, pal, t); return; }
   if (ch === 'livingcolor') { drawLivingColor(g, pal, t); return; }
+  if (ch === 'gait') { drawGait(g, pal, t); return; }
   // default: 'gear'
   const count = Math.floor(g.gearDensity * 12) + 2;
   for (let i = 0; i < count; i++) {
@@ -2724,6 +2729,88 @@ function drawConsole(g, pal, t) {
 // hidden-line removal (so the SVG recorder yields a clean plottable drawing). Stems, masses, leaf fans and balls:
 // no figure is drawn on purpose. Opt-in (not in MECH_CHARS), lays its own ground, ignores pal, opaque fills,
 // renderRng only. Params: lcMiss (how far colour misses the line) · lcDensity · lcBackdrop · lcLine · lcSpeckle · lcLoose.
+// GAIT (v3.45.0, Day 180, Stelarc's 'Walking Head', 2006): opt-in mechanicalCharacter 'gait'. A six-legged
+// machine walking across a dark floor, drawn as a chronophotographic MULTIPLE EXPOSURE (Marey): each exposure
+// shows the legs as jointed hip-knee-foot linkages in a tripod gait (two alternating sets of three), with cast
+// shadows; the earlier exposures fade, the last carries the lit screen. The trail of overlapping linkages is the
+// image, not the robot. Params: gtSteps (exposures) · gtCycles (gait cycles across the frame) · gtReach (leg
+// span) · gtLift (knee height) · gtScale · gtDrift (diagonal path) · gtHorizon · gtInk · gtShadow · gtScreen · gtGround · gtWeight · gtFade. Opt-in (NOT in
+// MECH_CHARS / not mutation-reachable), additive, C2-safe. Deterministic (genome + renderRng, no Math.random).
+function drawGait(g, pal, t) {
+  const steps  = clamp(Math.round(g.gtSteps ?? 14), 2, 60);
+  const cycles = clamp(g.gtCycles ?? 3, 0.5, 12);
+  const reach  = clamp(g.gtReach ?? 1, 0.4, 2);
+  const liftK  = clamp(g.gtLift ?? 1, 0.2, 2.5);
+  const ink    = g.gtInk || '#c9cdd2';
+  const shade  = g.gtShadow || '#000000';
+  const screen = g.gtScreen || '#3d7bd9';
+  const ground = g.gtGround || '#16171a';
+  const wt     = clamp(g.gtWeight ?? 1.6, 0.5, 6);
+  const fade   = clamp(g.gtFade ?? 0.12, 0, 1);
+  const drift  = clamp(g.gtDrift ?? 0, -1, 1);           // lateral travel across the walk (diagonal path)
+  const unit = Math.min(W, H) * clamp(g.gtScale ?? 1, 0.4, 2.5);
+  const horizon = H * clamp(g.gtHorizon ?? 0.58, 0.2, 0.9);
+  const proj = (x, y, z) => [x + y * 0.35, horizon + y * 0.55 - z];
+  const shadowOf = (x, y, z) => proj(x + z * 0.7, y + z * 0.35, 0);
+  // floor: flat ground, a soft lighter pool where the light falls
+  ctx.globalAlpha = 1; ctx.fillStyle = ground; ctx.fillRect(0, 0, W, H);
+  const pool = ctx.createRadialGradient(W * 0.5, horizon + unit * 0.05, unit * 0.05, W * 0.5, horizon + unit * 0.05, Math.max(W, H) * 0.75);
+  pool.addColorStop(0, 'rgba(255,255,255,0.07)'); pool.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = pool; ctx.fillRect(0, 0, W, H);
+  const bodyL = unit * 0.11, bodyW = unit * 0.09, bodyZ = unit * 0.13;
+  const legR = unit * 0.13 * reach, kneeZ = unit * 0.09 * liftK, footLift = unit * 0.035 * liftK;
+  const x0 = W * 0.06, x1 = W * 0.94 - bodyL - unit * 0.12;
+  const stride = (x1 - x0) / cycles;                     // body travel per gait cycle
+  const hips = [];                                       // 3 per side: [x offset, side]
+  for (const side of [-1, 1]) for (let j = -1; j <= 1; j++) hips.push([j * bodyL * 0.45, side]);
+  const tripod = [0, 1, 0, 1, 0, 1];                     // alternating sets of three (by leg index pattern)
+  const jit = () => (renderRng() - 0.5) * unit * 0.004;
+  const footAt = (leg, u) => {                            // u = body progress in cycles
+    const [hx, side] = hips[leg];
+    const ph = u + tripod[leg] * 0.5;
+    const cyc = Math.floor(ph), p = ph - cyc;            // p<0.5 stance, else swing
+    const neutral = (c) => x0 + (c + 0.25 - tripod[leg] * 0.5) * stride + hx + bodyL * 0.5 + hx * 0.6;
+    const lat = (c) => ((c + 0.25 - tripod[leg] * 0.5) / cycles - 0.5) * drift * H * 0.9 + side * (bodyW * 0.5 + legR);
+    if (p < 0.5) return [neutral(cyc), lat(cyc), 0];
+    const k = (p - 0.5) / 0.5, e = k * k * (3 - 2 * k);
+    return [neutral(cyc) + (neutral(cyc + 1) - neutral(cyc)) * e, lat(cyc) + (lat(cyc + 1) - lat(cyc)) * e, Math.sin(k * Math.PI) * footLift];
+  };
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < steps; i++) {
+    const u = steps === 1 ? 0 : (i / (steps - 1)) * cycles;
+    const last = i === steps - 1;
+    const alpha = fade + (1 - fade) * Math.pow(i / Math.max(1, steps - 1), 1.6);
+    const bx = x0 + u * stride, by = Math.sin(u * Math.PI * 2) * unit * 0.006 + (u / cycles - 0.5) * drift * H * 0.9;
+    const legs = hips.map(([hx, side], l) => {
+      const hip = [bx + bodyL * 0.5 + hx, by + side * bodyW * 0.5, bodyZ];
+      const foot = footAt(l, u);
+      const knee = [(hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2 + side * legR * 0.15, bodyZ + kneeZ];
+      return [hip, knee, foot];
+    });
+    // shadows first
+    ctx.globalAlpha = alpha * 0.55; ctx.strokeStyle = shade; ctx.lineWidth = wt * 1.3;
+    for (const lg of legs) { ctx.beginPath(); lg.forEach((p3, k) => { const q = shadowOf(...p3); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke(); }
+    const bc = [[bx, by - bodyW / 2], [bx + bodyL, by - bodyW / 2], [bx + bodyL, by + bodyW / 2], [bx, by + bodyW / 2]];
+    ctx.fillStyle = shade; ctx.beginPath(); bc.forEach(([x, y], k) => { const q = shadowOf(x, y, bodyZ); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill();
+    // far legs, body, screen, near legs
+    const drawLeg = (lg) => {
+      ctx.globalAlpha = alpha; ctx.strokeStyle = ink; ctx.lineWidth = wt;
+      ctx.beginPath(); lg.forEach((p3, k) => { const q = proj(p3[0] + jit(), p3[1], p3[2]); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.stroke();
+      const f = proj(...lg[2]); ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(f[0], f[1], wt * 1.6, 0, Math.PI * 2); ctx.fill();
+    };
+    legs.forEach((lg, l) => { if (hips[l][1] < 0) drawLeg(lg); });
+    ctx.globalAlpha = alpha; ctx.strokeStyle = ink; ctx.lineWidth = wt;
+    ctx.beginPath(); bc.forEach(([x, y], k) => { const q = proj(x, y, bodyZ); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath();
+    ctx.fillStyle = ground; ctx.fill(); ctx.stroke();
+    const sw = bodyL * 0.36, sh = bodyL * 0.6, sx = bx + bodyL * 0.5, sy = by;
+    const s0 = proj(sx - sw, sy, bodyZ + unit * 0.01), s1 = proj(sx + sw, sy, bodyZ + unit * 0.01 + sh);
+    ctx.fillStyle = last ? screen : ground; ctx.fillRect(s0[0], s1[1], s1[0] - s0[0], s0[1] - s1[1]);
+    ctx.strokeRect(s0[0], s1[1], s1[0] - s0[0], s0[1] - s1[1]);
+    legs.forEach((lg, l) => { if (hips[l][1] > 0) drawLeg(lg); });
+  }
+  ctx.globalAlpha = 1;
+}
+
 function drawLivingColor(g, pal, t) {
   const miss     = clamp(g.lcMiss ?? 0.5, 0, 1);
   const density  = clamp(g.lcDensity ?? 0.5, 0, 1);
