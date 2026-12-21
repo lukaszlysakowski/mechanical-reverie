@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "concepts": [
     {
       "id": "bell-labs",
@@ -1203,6 +1203,26 @@
         {
           "gen": 179,
           "why": "An Extensively Documented Event — Van der Auwera strips the polarizing film from an LCD wall to CORRUPT a documented video signal into illegibility; the engine's 'polarizer' shreds the image with diagonal bright/black tears. Deliberate signal-corruption — the broken machine; 2nd member after JODI's source-glitch."
+        }
+      ]
+    },
+    {
+      "id": "the-body",
+      "title": "Feedback / The Body",
+      "thesis": "Where most of this archive starts from a program, this room starts from a body. The living body is wired into the machine as a signal source, a pattern, and finally a site to be extended. Jean Dupuy let a visitor's heartbeat drive pigment dust into a cone of light (1968): the pulse as the work's engine, Wiener's feedback loop made visible. Amy Franceschini scanned a fingerprint and flew the viewer through its ridges (2005): the body's own signature read as a landscape. Stelarc spent five decades treating the body as hardware to be augmented, from the Third Hand and the Exoskeleton to Ping Body, where internet traffic moved his muscles, to Walking Head, a six-legged robot with a screen for a face. 'The body is obsolete' was his provocation, not his conclusion. Here the engine renders the body's traces rather than its picture: the pulse, the ridge, the gait.",
+      "link": null,
+      "members": [
+        {
+          "gen": 164,
+          "why": "Jean Dupuy, Heart Beats Dust (1968): a visitor's heartbeat propels pigment dust into a light cone. The body as the signal that drives the work: biofeedback, rendered as particle shells around a pulse."
+        },
+        {
+          "gen": 173,
+          "why": "Amy Franceschini / Futurefarmers, Fingerprint Maze (2005): a scanned fingerprint becomes a navigable labyrinth. The body's own signature read as pattern, drawn as evenly spaced ridge streamlines."
+        },
+        {
+          "gen": 187,
+          "why": "Stelarc, Walking Head (2006): a six-legged robot carrying a screen face, from an artist who made the augmented body his life's subject (Third Hand, Exoskeleton, Ping Body). The body extended into a machine, drawn as its gait: a Marey multiple exposure of the walk."
         }
       ]
     }
