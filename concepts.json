@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "concepts": [
     {
       "id": "bell-labs",
@@ -980,6 +980,10 @@
         {
           "gen": 186,
           "why": "Cohen in 1980: intention is read into the marks, not put there; the machine's drawing is completed by the viewer."
+        },
+        {
+          "gen": 188,
+          "why": "'Not the work of man alone... the product of a melding of mind and machine' (The Courier-Journal, 1969, on Lloyd Sumner): the authorship question asked at Christmas."
         }
       ]
     },
@@ -1145,6 +1149,14 @@
         {
           "gen": 186,
           "why": "Cohen's AARON before colour: the program's line alone, at the fewest marks that still read as a scene."
+        },
+        {
+          "gen": 188,
+          "why": "Lloyd Sumner, Snowflakes (c. 1969): one rule, 57 results, all drawn on one centre until only the rule is visible."
+        },
+        {
+          "gen": 189,
+          "why": "Lloyd Sumner's rule caught in the act: one wedge at the left, all twelve at the right. The drawing is the program running."
         }
       ]
     },

@@ -509,7 +509,11 @@ let W = canvas.width, H = canvas.height;
 // mechanicalCharacter 'gait', a six-legged machine walking, drawn as a chronophotographic multiple exposure of
 // jointed hip-knee-foot linkages in a tripod gait, with cast shadows. Not in MECH_CHARS; additive; every archive
 // checksum unchanged.
-const ENGINE_VERSION = 'v3.45.0';
+// v3.46.0 (Day 181, Lloyd Sumner's 'Snowflakes', c. 1969, via NB): opt-in mechanicalCharacter 'sixfold', Sumner's
+// rule as reported in 1969 ("six sides and twelve lines, symmetrically arranged", no two identical): one random
+// 30-degree wedge per figure, reflected and rotated into twelve. Not in MECH_CHARS; additive; every archive
+// checksum unchanged.
+const ENGINE_VERSION = 'v3.46.0';
 // v3.37.0 (Day 166 "Like a Labyrinth, Like a Garden", Amy Franceschini / Futurefarmers "Fingerprint Maze" 2005,
 // via @Noahbolanowski's KQED Spark clip): adds the opt-in 'fingerprint' mechanicalCharacter — the engine's FIRST
 // biometric ridge field. A fingerprint's identity is its SINGULARITIES: the whorl/loop CORE where ridges curl and
@@ -1721,6 +1725,7 @@ function drawMechanical(g, pal, t) {
   if (ch === 'fingerprint') { drawFingerprint(g, pal, t); return; }
   if (ch === 'livingcolor') { drawLivingColor(g, pal, t); return; }
   if (ch === 'gait') { drawGait(g, pal, t); return; }
+  if (ch === 'sixfold') { drawSixfold(g, pal, t); return; }
   // default: 'gear'
   const count = Math.floor(g.gearDensity * 12) + 2;
   for (let i = 0; i < count; i++) {
@@ -2729,6 +2734,74 @@ function drawConsole(g, pal, t) {
 // hidden-line removal (so the SVG recorder yields a clean plottable drawing). Stems, masses, leaf fans and balls:
 // no figure is drawn on purpose. Opt-in (not in MECH_CHARS), lays its own ground, ignores pal, opaque fills,
 // renderRng only. Params: lcMiss (how far colour misses the line) · lcDensity · lcBackdrop · lcLine · lcSpeckle · lcLoose.
+// SIXFOLD (v3.46.0, Day 181, Lloyd Sumner's 'Snowflakes', c. 1969): opt-in mechanicalCharacter 'sixfold'. The law is
+// constant (a 30-degree wedge, mirrored then turned six times = twelve lines) and the wedge is always new, so no two
+// figures repeat. All axis-aligned and one pen, as Sumner plotted them. sxCount · sxSize · sxSizeVar · sxCluster
+// (0 scattered .. 1 piled) · sxStack (0 .. 1 = every figure on one centre) · sxUnfold (false | true: left to right
+// the figure goes from a single wedge to all twelve) · sxDetail · sxWeight · sxInk · sxPaper. Opaque strokes only.
+function drawSixfold(g, pal, t) {
+  const n      = clamp(Math.round(g.sxCount ?? 57), 1, 400);
+  const size   = clamp(g.sxSize ?? 0.07, 0.01, 0.6) * Math.min(W, H);
+  const sVar   = clamp(g.sxSizeVar ?? 0.08, 0, 1);
+  const clus   = clamp(g.sxCluster ?? 0.6, 0, 1);
+  const stack  = clamp(g.sxStack ?? 0, 0, 1);
+  const detail = clamp(g.sxDetail ?? 1, 0.3, 3);
+  const wt     = clamp(g.sxWeight ?? 1.1, 0.3, 6);
+  ctx.globalAlpha = 1; ctx.fillStyle = g.sxPaper || '#eeede8'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = g.sxInk || '#1f3f8f'; ctx.lineWidth = wt; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const R3 = Math.sqrt(3) / 2;
+  // one wedge: polylines in arm coordinates (x along the arm, y >= 0 off it), unit radius
+  const wedge = () => {
+    const ls = [], r = renderRng;
+    const kind = Math.floor(r() * 5);
+    const tip = 0.82 + 0.18 * r();
+    const ring = (q) => ls.push([[q, 0], [q * 0.75, q * R3 / 2]]);        // half a hexagon side, arm to midline
+    const side = (x, l, turn) => {                                        // side branch at 60 degrees, optional leaf
+      const ex = x + l * 0.5, ey = l * R3;
+      if (turn < 0.3) { const k = l * 0.28; ls.push([[x, 0], [ex - k * 0.6, ey - k * 0.2], [ex, ey], [ex + k * 0.5, ey - k * 0.8], [x + k, 0]]); }
+      else { ls.push([[x, 0], [ex, ey]]); if (turn > 0.75) ls.push([[x + l * 0.28, l * 0.56 * R3], [x + l * 0.62, l * 0.56 * R3]]); }
+    };
+    const maxL = (x) => x * 1.0;                                          // longest branch that stays inside the wedge
+    if (kind !== 2 || r() < 0.4) ls.push([[0, 0], [tip, 0]]);
+    if (kind === 0 || kind === 1) {                                       // fern: branches with a changing profile
+      const m = Math.max(2, Math.round((2 + r() * 5) * detail)), p = 0.4 + r() * 1.4, lk = 0.22 + r() * 0.34, turn = r();
+      for (let i = 0; i < m; i++) { const x = 0.2 + (tip - 0.24) * (i + 0.3 * r()) / m; side(x, Math.min(maxL(x), lk * Math.pow(Math.sin(Math.PI * (0.15 + 0.8 * i / m)), p) + 0.05), turn); }
+      if (r() < 0.6) ring(0.14 + r() * 0.2);
+    } else if (kind === 2) {                                              // lobe: an outlined arm with a club end
+      const w = 0.05 + r() * 0.06, a = 0.18 + r() * 0.2, b = 0.55 + r() * 0.2, c = w + 0.04 + r() * 0.14;
+      ls.push([[a, a * 0.577], [a + 0.08, w], [b, w], [b + 0.06, c], [tip - 0.04, c * (0.4 + 0.6 * r())], [tip, 0]]);
+      ring(a); if (r() < 0.5) ring(a * 0.55);
+    } else if (kind === 3) {                                              // plate: hexagons and their spokes
+      const q = 0.6 + r() * 0.4; ring(q);
+      const m = 1 + Math.floor(r() * 3 * detail); for (let i = 0; i < m; i++) ring(q * (0.2 + 0.7 * r()));
+      const e = q * (0.35 + 0.5 * r()); ls.push([[q * 0.75, q * R3 / 2], [e, 0]]);
+      if (r() < 0.5) ls.push([[0, 0], [q * 0.75, q * R3 / 2]]);
+    } else {                                                              // chain: diamonds or arrows along the arm
+      const m = Math.max(2, Math.round((2 + r() * 5) * detail)), s = 0.18, st = (tip - s) / m, h = Math.min(0.14, st * (0.3 + 0.5 * r())), ar = r() < 0.4;
+      for (let i = 0; i < m; i++) { const x = s + i * st; ls.push(ar ? [[x, 0], [x + st * 0.8, h * 1.6]] : [[x, 0], [x + st / 2, h], [x + st, 0]]); }
+      ring(s);
+    }
+    return ls;
+  };
+  const poles = []; const np = 4 + Math.floor(renderRng() * 4);
+  for (let i = 0; i < np; i++) poles.push([0.12 + 0.76 * renderRng(), 0.12 + 0.76 * renderRng(), (renderRng() - 0.5) * 0.34, (renderRng() - 0.5) * 0.34]);
+  for (let i = 0; i < n; i++) {
+    let ux = renderRng(), uy = renderRng();
+    const p = poles[Math.floor(renderRng() * np)], along = renderRng() * 2 - 1, off = (renderRng() - 0.5) * 0.08;
+    if (renderRng() < clus) { ux = p[0] + p[2] * along + off; uy = p[1] + p[3] * along - off; }
+    const R = Math.min(size * (1 + sVar * (renderRng() * 2 - 1)), Math.min(W, H) * 0.48);
+    const m = R + wt + Math.min(W, H) * 0.02;
+    let cx = m + clamp(ux, 0, 1) * (W - 2 * m), cy = m + clamp(uy, 0, 1) * (H - 2 * m);
+    cx += (W / 2 - cx) * stack; cy += (H / 2 - cy) * stack;
+    const ls = wedge();
+    const copies = g.sxUnfold === true ? clamp(Math.ceil(13 * (cx - m) / Math.max(1, W - 2 * m)), 1, 12) : 12;
+    for (let k = 0; k < copies; k++) {
+      const a = Math.floor(k / 2) * Math.PI / 3, c = Math.cos(a), s = Math.sin(a), f = (k % 2) ? -1 : 1;
+      for (const l of ls) { ctx.beginPath(); l.forEach(([x, y], q) => { const X = cx + (x * c - y * f * s) * R, Y = cy + (x * s + y * f * c) * R; q ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke(); }
+    }
+  }
+}
+
 // GAIT (v3.45.0, Day 180, Stelarc's 'Walking Head', 2006): opt-in mechanicalCharacter 'gait'. A six-legged
 // machine walking across a dark floor, drawn as a chronophotographic MULTIPLE EXPOSURE (Marey): each exposure
 // shows the legs as jointed hip-knee-foot linkages in a tripod gait (two alternating sets of three), with cast
